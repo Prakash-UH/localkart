@@ -77,13 +77,42 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
 .trackline{height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin:38px 8px 12px;position:relative}.rider{position:absolute;top:-31px;left:0;font-size:34px;animation:ride 3.2s ease-in-out infinite alternate}@keyframes ride{to{left:calc(100% - 38px)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:90;background:#fff;color:#160a1c;font-weight:950;padding:14px 20px;border-radius:999px;box-shadow:var(--shadow);transition:.35s}.toast.show{transform:translate(-50%,0)}
 .empty{text-align:center;color:var(--muted);padding:44px 10px}
+.adminbtn{border:1px solid rgba(255,207,63,.55);background:rgba(255,207,63,.1);color:var(--accent);font-weight:950;padding:11px 16px;border-radius:999px;transition:.25s}.adminbtn:hover{transform:translateY(-2px);background:rgba(255,207,63,.2)}
+.footer-admin{border:0;background:none;color:var(--accent);font-weight:900;text-decoration:underline;text-underline-offset:4px}
+.admin-view{max-width:1180px;margin:auto;padding:48px 20px 70px;animation:adminIn .55s cubic-bezier(.2,.9,.25,1)}
+@keyframes adminIn{from{opacity:0;transform:translateY(28px) scale(.99)}to{opacity:1;transform:none}}
+.admin-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+.admin-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+.stat-card{background:linear-gradient(150deg,rgba(255,207,63,.16),rgba(255,255,255,.05));border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 16px 44px rgba(0,0,0,.25);animation:adminIn .6s both}
+.stat-card:nth-child(2){animation-delay:.06s}.stat-card:nth-child(3){animation-delay:.12s}.stat-card:nth-child(4){animation-delay:.18s}
+.stat-card span{color:var(--muted);font-size:13px;font-weight:850;text-transform:uppercase;letter-spacing:.08em}.stat-card b{display:block;font-size:34px;margin-top:7px}
+.admin-grid{display:grid;grid-template-columns:380px 1fr;gap:20px;align-items:start}
+.admin-panel{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.admin-panel h3{font-size:26px;margin:0 0 6px}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.admin-form .full{grid-column:1/-1}
+.admin-form input,.admin-form select,.admin-form textarea,.status-select{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);border-radius:14px;padding:12px 13px;outline:none}
+.admin-form select option,.status-select option{color:#111}
+.admin-list{display:grid;gap:12px;margin-top:16px;max-height:720px;overflow:auto;padding-right:4px}
+.admin-row{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:20px;padding:14px;transition:.22s}
+.admin-row:hover{transform:translateY(-2px);border-color:rgba(255,207,63,.5)}
+.admin-row .e{font-size:38px;text-align:center}.admin-row p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.smallbtn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;border-radius:999px;padding:8px 12px;font-weight:900}.smallbtn.danger{color:#ff9a9a;border-color:rgba(255,122,122,.45)}
+.order-card{background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:22px;padding:18px;animation:adminIn .5s both}
+.order-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.order-card p{color:var(--muted);line-height:1.55;margin:7px 0}
+.status-pill{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(53,208,127,.16);color:#7df0ae;font-size:12px;font-weight:950}
+.status-select{width:auto;min-width:150px;padding:9px 12px;border-radius:999px;font-weight:850}
+.login-box{text-align:left}.login-box h2{text-align:center}.login-box .sub{text-align:center}
+.demo-creds{background:rgba(255,207,63,.1);border:1px dashed rgba(255,207,63,.55);border-radius:16px;padding:13px 15px;color:var(--muted);line-height:1.55;margin:16px 0}
+@media(max-width:900px){.admin-stats{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.admin-stats{grid-template-columns:1fr}.admin-form{grid-template-columns:1fr}.admin-row{grid-template-columns:44px 1fr}.row-actions{grid-column:1/-1;justify-content:flex-start}.adminbtn{padding:10px 12px}}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:42px}.stage{height:410px}.grid{grid-template-columns:repeat(2,1fr)}.combos,.testis{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.navlinks{display:none}}
 @media(max-width:540px){.grid{grid-template-columns:1fr}.floatcard{width:205px}.fc2{right:0}.stats{gap:16px}.flash{align-items:flex-start;flex-direction:column}h1{font-size:64px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="top"><nav class="nav"><a class="logo" href="#">Local<span>Kart</span></a><div class="navlinks"><a href="#shop">Shop</a><a href="#combos">Combos</a><a href="#reviews">Reviews</a></div><button class="cartbtn" id="openCart">Cart <span class="badge" id="cartCount">0</span></button></nav></header>
+<header class="top"><nav class="nav"><a class="logo" href="#">Local<span>Kart</span></a><div class="navlinks"><a href="#shop">Shop</a><a href="#combos">Combos</a><a href="#reviews">Reviews</a></div><button class="adminbtn" id="adminBtn" type="button">🔐 Admin</button><button class="cartbtn" id="openCart">Cart <span class="badge" id="cartCount">0</span></button></nav></header>
 
 <main>
 <div class="hero">
@@ -134,7 +163,46 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
 </section>
 </main>
 
-<footer><b>LocalKart</b> · Portfolio demo by Guruprakash · Demo payment only — no real money moves.</footer>
+<section class="admin-view" id="adminView" hidden aria-label="Admin dashboard">
+ <div class="admin-head">
+  <div><div class="eyebrow">Owner only</div><h2>Admin dashboard</h2><p class="sub">Manage products and customer orders separately from the storefront.</p></div>
+  <div class="admin-actions"><button class="btn" id="backToStore" type="button">← Storefront</button><button class="btn" id="adminLogout" type="button">Logout</button></div>
+ </div>
+ <div class="admin-stats" id="adminStats"></div>
+ <div class="admin-grid">
+  <div class="admin-panel">
+   <h3 id="productFormTitle">Add product</h3>
+   <p class="sub">Changes save in this browser and appear on the storefront immediately.</p>
+   <form class="admin-form" id="productForm">
+    <input type="hidden" id="admProductId">
+    <div class="field full"><label for="admName">Product name</label><input id="admName" required placeholder="e.g. Fresh Mango"></div>
+    <div class="field"><label for="admCategory">Category</label><input id="admCategory" required placeholder="Grocery" list="categoryList"><datalist id="categoryList"></datalist></div>
+    <div class="field"><label for="admEmoji">Emoji</label><input id="admEmoji" maxlength="8" placeholder="🥭"></div>
+    <div class="field"><label for="admPrice">Price (₹)</label><input id="admPrice" type="number" min="1" step="1" required placeholder="120"></div>
+    <div class="field"><label for="admMrp">MRP (₹)</label><input id="admMrp" type="number" min="1" step="1" required placeholder="150"></div>
+    <div class="field"><label for="admUnit">Unit</label><input id="admUnit" required placeholder="1 kg"></div>
+    <div class="field"><label for="admRating">Rating</label><input id="admRating" type="number" min="1" max="5" step="0.1" value="4.5" required></div>
+    <div class="field full"><label for="admDesc">Description</label><textarea id="admDesc" required placeholder="Short product description"></textarea></div>
+    <p class="msg err full" id="productFormMsg"></p>
+    <button class="btn primary wide full" type="submit" id="saveProductBtn">Add product</button>
+    <button class="btn wide full" type="button" id="cancelEditBtn" hidden>Cancel edit</button>
+   </form>
+   <button class="smallbtn" id="resetProductsBtn" type="button" style="margin-top:16px">Reset demo products</button>
+  </div>
+  <div>
+   <div class="admin-panel" style="margin-bottom:20px">
+    <h3>Products</h3><p class="sub" id="adminProductCount"></p>
+    <div class="admin-list" id="adminProductList"></div>
+   </div>
+   <div class="admin-panel">
+    <h3>Customer orders</h3><p class="sub">Orders placed from this browser appear here. Update each order status as it moves.</p>
+    <div class="admin-list" id="adminOrderList"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer><b>LocalKart</b> · Portfolio demo by Guruprakash · Demo payment only — no real money moves. · <button class="footer-admin" id="footerAdmin" type="button">Admin login</button></footer>
 
 <div class="drawerwrap" id="drawerWrap" aria-hidden="true">
  <aside class="drawer" aria-label="Cart and checkout">
@@ -184,11 +252,26 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
  </div>
 </div>
 
+<div class="modalwrap" id="adminLoginWrap" aria-hidden="true">
+ <div class="modal login-box" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+  <div class="drawerhead"><span class="demo">ADMIN DEMO</span><button class="close" id="closeAdminLogin" type="button" aria-label="Close admin login">×</button></div>
+  <h2 id="adminLoginTitle" style="font-size:40px;margin-top:16px">Admin login</h2>
+  <p class="sub">Separate owner access for products and orders.</p>
+  <div class="demo-creds"><b>Demo login</b><br>Email: admin@localkart.test<br>Password: admin123</div>
+  <form id="adminLoginForm">
+   <div class="field"><label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="admin@localkart.test" required></div>
+   <div class="field"><label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="admin123" required></div>
+   <p class="msg err" id="adminLoginMsg"></p>
+   <button class="btn primary wide" type="submit">Open admin dashboard</button>
+  </form>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
-const PRODUCTS=[
+let PRODUCTS=[
 ["Ponni Boiled Rice","Grocery","Premium ponni rice for daily meals",62,75,"1 kg","🍚",4.5],
 ["Toor Dal","Grocery","Unpolished toor dal, rich in protein",145,170,"1 kg","🫘",4.4],
 ["Sunflower Oil","Grocery","Light refined sunflower cooking oil",135,160,"1 L","🫙",4.3],
@@ -259,7 +342,7 @@ function renderProducts(){
 }
 function renderCombos(){
  $("#comboGrid").innerHTML=COMBOS.map((c,i)=>{
-  const items=c.ids.map(id=>PRODUCTS.find(p=>p.id===id));
+  const items=c.ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
   const total=items.reduce((s,p)=>s+p.price,0),mrp=items.reduce((s,p)=>s+p.mrp,0);
   return `<div class="combo reveal"><div class="big">${c.emoji}</div><h3>${c.name}</h3><p class="sub">${c.note}</p><p>${items.map(p=>p.emoji+" "+p.name).join("<br>")}</p><div class="buyrow"><div><span class="price">${money(total)}</span><span class="mrp">${money(mrp)}</span></div><button class="add" data-combo="${i}">Add combo</button></div></div>`;
  }).join("");
@@ -267,7 +350,7 @@ function renderCombos(){
 }
 function totals(){
  let subtotal=0,savings=0,count=0;
- cart.forEach((qty,id)=>{const p=PRODUCTS.find(x=>x.id===id);subtotal+=p.price*qty;savings+=(p.mrp-p.price)*qty;count+=qty});
+ cart.forEach((qty,id)=>{const p=PRODUCTS.find(x=>x.id===id);if(!p)return;subtotal+=p.price*qty;savings+=(p.mrp-p.price)*qty;count+=qty});
  let couponOff=0;
  if(coupon==="WELCOME10")couponOff=Math.round(subtotal*.10);
  if(coupon==="FIRST50"&&subtotal>=299)couponOff=50;
@@ -284,7 +367,7 @@ function renderCart(){
  const t=totals();$("#cartCount").textContent=t.count;
  $("#freeBar").style.width=Math.min(100,(t.subtotal/499)*100)+"%";
  $("#freeMsg").textContent=t.subtotal>=499?"🎉 You unlocked FREE delivery!":"Add "+money(499-t.subtotal)+" more for free delivery";
- $("#cartItems").innerHTML=t.count?[...cart].map(([id,qty])=>{const p=PRODUCTS.find(x=>x.id===id);return `
+ $("#cartItems").innerHTML=t.count?[...cart].filter(([id])=>PRODUCTS.some(x=>x.id===id)).map(([id,qty])=>{const p=PRODUCTS.find(x=>x.id===id);return `
   <div class="cartitem"><div class="e">${p.emoji}</div><div><b>${p.name}</b><div class="meta">${money(p.price)} · ${p.unit}</div>
   <div class="qty"><button data-dec="${id}">−</button><b>${qty}</b><button data-inc="${id}">+</button></div></div>
   <b>${money(p.price*qty)}</b></div>`}).join(""):`<div class="empty">🛒<br>Your cart is empty.<br>Add something fresh!</div>`;
@@ -328,9 +411,27 @@ function startUpi(){
  tick();upiInterval=setInterval(tick,1000);
 }
 function finishOrder(){
- const t=totals();orderNo++;
+ const t=totals();
+ orderNo=orders.reduce((max,o)=>Math.max(max,+o.id||0),1000)+1;
+ const order={
+  id:orderNo,
+  customer:$("#name").value.trim(),
+  phone:$("#phone").value.trim(),
+  address:$("#address").value.trim(),
+  payment,
+  coupon,
+  subtotal:t.subtotal,
+  couponOff:t.couponOff,
+  delivery:t.delivery,
+  total:t.total,
+  status:"Placed",
+  placedAt:new Date().toISOString(),
+  items:[...cart].map(([id,qty])=>{const p=PRODUCTS.find(x=>x.id===id);return p?{id:p.id,name:p.name,emoji:p.emoji,unit:p.unit,price:p.price,qty}:null}).filter(Boolean)
+ };
+ orders.unshift(order);saveOrders();
  $("#successText").innerHTML=`Order <b>#${orderNo}</b> · ${money(t.total)} · Paid via ${payment}${payment==="UPI"?" (demo)":""}<br>We are packing your items now.`;
  cart.clear();coupon=null;$("#couponInput").value="";$("#couponMsg").textContent="";save();renderCart();closeCart();openModal("#successWrap");
+ if(isAdminLoggedIn())renderAdmin();
 }
 function validateCheckout(){
  const t=totals(),msg=$("#checkoutMsg");
@@ -380,6 +481,137 @@ $("#stage").addEventListener("pointermove",e=>{
  const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
  $$(".floatcard").forEach(c=>{const d=+c.dataset.depth;c.style.translate=`${x*d}px ${y*d}px`});
 });
+
+/* ---------- Separate admin area (demo, browser-local data) ---------- */
+const DEFAULT_PRODUCTS=JSON.parse(JSON.stringify(PRODUCTS));
+let orders=[];
+try{orders=JSON.parse(localStorage.getItem("localkart-orders")||"[]");if(!Array.isArray(orders))orders=[]}catch{orders=[]}
+try{
+ const storedProducts=JSON.parse(localStorage.getItem("localkart-products")||"null");
+ if(Array.isArray(storedProducts))PRODUCTS=storedProducts.map(sanitizeProduct).filter(Boolean);
+}catch{/* keep demo catalogue */}
+function sanitizeProduct(p){
+ if(!p||typeof p!=="object")return null;
+ const clean=v=>String(v??"").replace(/[<>]/g,"").trim();
+ const price=Math.max(1,Math.round(+p.price||0)),mrp=Math.max(price,Math.round(+p.mrp||price));
+ return{id:+p.id||Date.now(),name:clean(p.name),category:clean(p.category)||"Grocery",desc:clean(p.desc),price,mrp,unit:clean(p.unit)||"1 pc",emoji:clean(p.emoji)||"🛒",rating:Math.min(5,Math.max(1,+p.rating||4.5))};
+}
+function escHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function saveProducts(){localStorage.setItem("localkart-products",JSON.stringify(PRODUCTS))}
+function saveOrders(){localStorage.setItem("localkart-orders",JSON.stringify(orders))}
+function isAdminLoggedIn(){return sessionStorage.getItem("localkart-admin")==="1"}
+function refreshStorefront(){
+ if(category!=="All"&&!PRODUCTS.some(p=>p.category===category))category="All";
+ renderCategories();renderProducts();renderCombos();renderCart();initReveal();
+}
+function updateAdminButton(){$("#adminBtn").textContent=isAdminLoggedIn()?"📊 Admin dashboard":"🔐 Admin"}
+function showAdmin(){
+ if(!isAdminLoggedIn()){openModal("#adminLoginWrap");setTimeout(()=>$("#adminEmail").focus(),80);return}
+ document.querySelector("main").hidden=true;
+ document.querySelector("footer").hidden=true;
+ $("#adminView").hidden=false;
+ $("#openCart").hidden=true;
+ document.querySelector(".navlinks").style.display="none";
+ closeCart();renderAdmin();window.scrollTo({top:0,behavior:"smooth"});
+}
+function showStorefront(){
+ $("#adminView").hidden=true;
+ document.querySelector("main").hidden=false;
+ document.querySelector("footer").hidden=false;
+ $("#openCart").hidden=false;
+ document.querySelector(".navlinks").style.display="";
+ refreshStorefront();window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderAdmin(){
+ const activeOrders=orders.filter(o=>o.status!=="Cancelled");
+ const revenue=activeOrders.reduce((sum,o)=>sum+(+o.total||0),0);
+ const customers=new Set(orders.map(o=>o.phone).filter(Boolean)).size;
+ const pending=orders.filter(o=>!["Delivered","Cancelled"].includes(o.status)).length;
+ $("#adminStats").innerHTML=`
+  <div class="stat-card"><span>Revenue</span><b>${money(revenue)}</b><small class="sub">excluding cancelled</small></div>
+  <div class="stat-card"><span>Orders</span><b>${orders.length}</b><small class="sub">${pending} in progress</small></div>
+  <div class="stat-card"><span>Products</span><b>${PRODUCTS.length}</b><small class="sub">live on storefront</small></div>
+  <div class="stat-card"><span>Customers</span><b>${customers}</b><small class="sub">unique phone numbers</small></div>`;
+ $("#categoryList").innerHTML=[...new Set(PRODUCTS.map(p=>p.category))].map(c=>`<option value="${escHtml(c)}"></option>`).join("");
+ $("#adminProductCount").textContent=PRODUCTS.length+" products currently listed.";
+ $("#adminProductList").innerHTML=PRODUCTS.length?PRODUCTS.map(p=>`
+  <div class="admin-row"><div class="e">${escHtml(p.emoji)}</div>
+   <div><b>${escHtml(p.name)}</b><p>${escHtml(p.category)} · ${escHtml(p.unit)} · ★ ${(+p.rating).toFixed(1)}<br>${money(p.price)} <span class="mrp">${money(p.mrp)}</span> · ${discount(p)}% off</p></div>
+   <div class="row-actions"><button class="smallbtn" type="button" data-edit-product="${p.id}">Edit</button><button class="smallbtn danger" type="button" data-delete-product="${p.id}">Delete</button></div>
+  </div>`).join(""):`<div class="empty">No products yet. Add your first product.</div>`;
+ $$("[data-edit-product]").forEach(b=>b.onclick=()=>editProduct(+b.dataset.editProduct));
+ $$("[data-delete-product]").forEach(b=>b.onclick=()=>deleteProduct(+b.dataset.deleteProduct));
+
+ const statuses=["Placed","Packing","On the way","Delivered","Cancelled"];
+ $("#adminOrderList").innerHTML=orders.length?orders.map(o=>`
+  <article class="order-card">
+   <div class="order-top"><div><b>Order #${escHtml(o.id)}</b> <span class="status-pill">${escHtml(o.status||"Placed")}</span>
+   <p>${new Date(o.placedAt).toLocaleString("en-IN")} · ${escHtml(o.payment)}${o.coupon?" · Coupon "+escHtml(o.coupon):""}</p></div>
+   <div class="price">${money(o.total||0)}</div></div>
+   <p><b style="color:var(--text)">${escHtml(o.customer)}</b> · ${escHtml(o.phone)}<br>${escHtml(o.address)}</p>
+   <p>${(o.items||[]).map(i=>`${escHtml(i.emoji)} ${escHtml(i.name)} × ${i.qty} — ${money(i.price*i.qty)}`).join("<br>")}</p>
+   <label class="sub" style="font-weight:850">Order status&nbsp;
+    <select class="status-select" data-order-status="${escHtml(o.id)}">${statuses.map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
+   </label>
+  </article>`).join(""):`<div class="empty">🧾<br>No orders yet.<br>Place an order from the storefront and it will appear here.</div>`;
+ $$("[data-order-status]").forEach(sel=>sel.onchange=()=>{
+  const order=orders.find(o=>String(o.id)===sel.dataset.orderStatus);
+  if(!order)return;
+  order.status=sel.value;saveOrders();renderAdmin();toast(`Order #${order.id} marked ${order.status}`);
+ });
+}
+function resetProductForm(){
+ $("#productForm").reset();$("#admProductId").value="";$("#admRating").value="4.5";
+ $("#productFormTitle").textContent="Add product";$("#saveProductBtn").textContent="Add product";
+ $("#cancelEditBtn").hidden=true;$("#productFormMsg").textContent="";
+}
+function editProduct(id){
+ const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+ $("#admProductId").value=p.id;$("#admName").value=p.name;$("#admCategory").value=p.category;
+ $("#admEmoji").value=p.emoji;$("#admPrice").value=p.price;$("#admMrp").value=p.mrp;
+ $("#admUnit").value=p.unit;$("#admRating").value=p.rating;$("#admDesc").value=p.desc;
+ $("#productFormTitle").textContent="Edit product";$("#saveProductBtn").textContent="Save changes";
+ $("#cancelEditBtn").hidden=false;$("#productFormMsg").textContent="";
+ $("#productForm").scrollIntoView({behavior:"smooth",block:"center"});$("#admName").focus();
+}
+function deleteProduct(id){
+ const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+ if(!confirm(`Delete "${p.name}" from LocalKart?`))return;
+ PRODUCTS=PRODUCTS.filter(x=>x.id!==id);cart.delete(id);wishlist.delete(id);
+ saveProducts();save();resetProductForm();refreshStorefront();renderAdmin();toast("Product deleted");
+}
+$("#productForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const id=+$("#admProductId").value||Date.now();
+ const product=sanitizeProduct({id,name:$("#admName").value,category:$("#admCategory").value,emoji:$("#admEmoji").value,price:$("#admPrice").value,mrp:$("#admMrp").value,unit:$("#admUnit").value,rating:$("#admRating").value,desc:$("#admDesc").value});
+ if(!product.name||!product.desc){$("#productFormMsg").textContent="Please add a product name and description.";return}
+ const existing=PRODUCTS.findIndex(p=>p.id===id);
+ if(existing>=0)PRODUCTS[existing]=product;else PRODUCTS.unshift(product);
+ saveProducts();resetProductForm();refreshStorefront();renderAdmin();
+ toast(existing>=0?"Product updated ✅":"Product added ✅");
+});
+$("#cancelEditBtn").onclick=resetProductForm;
+$("#resetProductsBtn").onclick=()=>{
+ if(!confirm("Reset the catalogue to the original 22 demo products?"))return;
+ PRODUCTS=JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));saveProducts();resetProductForm();refreshStorefront();renderAdmin();toast("Demo products restored");
+};
+$("#adminBtn").onclick=showAdmin;
+$("#footerAdmin").onclick=showAdmin;
+$("#backToStore").onclick=showStorefront;
+$("#adminLogout").onclick=()=>{sessionStorage.removeItem("localkart-admin");updateAdminButton();showStorefront();toast("Admin logged out")};
+$("#closeAdminLogin").onclick=()=>closeModal("#adminLoginWrap");
+$("#adminLoginWrap").addEventListener("click",e=>{if(e.target.id==="adminLoginWrap")closeModal("#adminLoginWrap")});
+$("#adminLoginForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=$("#adminEmail").value.trim().toLowerCase(),password=$("#adminPassword").value;
+ if(email==="admin@localkart.test"&&password==="admin123"){
+  sessionStorage.setItem("localkart-admin","1");$("#adminLoginMsg").textContent="";
+  closeModal("#adminLoginWrap");updateAdminButton();showAdmin();toast("Welcome back, Admin 👋");
+ }else{$("#adminLoginMsg").textContent="Wrong email or password. Use the demo login shown above."}
+});
+document.querySelector(".logo").addEventListener("click",e=>{if(!$("#adminView").hidden){e.preventDefault();showStorefront()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal("#adminLoginWrap")});
+updateAdminButton();
 
 renderCategories();renderProducts();renderCombos();renderCart();initReveal();tickTimer();setInterval(tickTimer,1000);
 </script>
