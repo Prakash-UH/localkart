@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LocalKart — full-stack local shop e-commerce demo with cart, coupons and UPI demo payment.">
+<title>LocalKart — Fresh. Fast. Local.</title>
+<style>
+:root{--bg:#0d0710;--panel:#1b1020;--panel2:#25152c;--text:#fff7ed;--muted:#cbb8c9;--accent:#ffcf3f;--accent2:#ff5a3c;--green:#35d07f;--line:rgba(255,255,255,.13);--shadow:0 24px 70px rgba(0,0,0,.45)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 500px at 85% -10%,#6b1630 0,transparent 55%),radial-gradient(700px 500px at -10% 25%,#3b1454 0,transparent 55%),var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}
+.top{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);background:rgba(13,7,16,.78);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-size:28px;font-weight:950;letter-spacing:-1px}.logo span{color:var(--accent)}
+.navlinks{margin-left:auto;display:flex;gap:18px;color:var(--muted);font-weight:700}
+.cartbtn{border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#201006;font-weight:950;padding:11px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(255,90,60,.35);position:relative}
+.badge{background:#fff;color:#111;border-radius:999px;padding:1px 7px;margin-left:6px;display:inline-block}
+.badge.pop{animation:pop .35s}@keyframes pop{50%{transform:scale(1.45) rotate(-6deg)}}
+.hero{max-width:1180px;margin:auto;padding:64px 20px 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;min-height:560px}
+.eyebrow{color:var(--accent);font-weight:950;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(58px,10vw,118px);line-height:.86;margin:14px 0;letter-spacing:-.055em;text-transform:uppercase}
+h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--accent)}
+.hero p{color:var(--muted);font-size:19px;line-height:1.6;max-width:620px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);padding:14px 20px;border-radius:999px;font-weight:900;transition:.25s}.btn:hover{transform:translateY(-3px);border-color:var(--accent)}.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#201006;border:0}
+.stats{display:flex;gap:26px;margin-top:34px}.stats b{font-size:28px;display:block}.stats span{color:var(--muted);font-size:13px}
+.stage{position:relative;height:470px;perspective:1100px}
+.floatcard{position:absolute;width:240px;padding:24px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(14px);transform-style:preserve-3d;animation:float 5s ease-in-out infinite}
+.floatcard .emoji{font-size:86px;filter:drop-shadow(0 22px 18px rgba(0,0,0,.45));transform:translateZ(45px)}
+.floatcard h3{margin:8px 0 4px;font-size:24px}.floatcard p{margin:0;color:var(--muted)}.price{font-size:28px;font-weight:950;color:var(--accent)}
+.fc1{left:8%;top:8%;transform:rotate(-7deg)}.fc2{right:2%;top:34%;animation-delay:-1.6s;transform:rotate(6deg)}.fc3{left:24%;bottom:0;animation-delay:-3s;transform:rotate(-2deg)}
+@keyframes float{50%{translate:0 -18px}}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:#160a1c;padding:13px 0;transform:rotate(-1deg) scale(1.02)}
+.track{display:flex;gap:38px;width:max-content;animation:marquee 22s linear infinite;font-weight:950;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+section{max-width:1180px;margin:auto;padding:58px 20px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}h2{font-size:clamp(36px,6vw,64px);line-height:.95;margin:0;letter-spacing:-.04em}.sub{color:var(--muted)}
+.flash{display:flex;justify-content:space-between;align-items:center;gap:18px;background:linear-gradient(135deg,#ff5a3c,#8b1538);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+.timer{font-size:clamp(28px,5vw,48px);font-weight:950;background:rgba(0,0,0,.28);padding:10px 18px;border-radius:18px;white-space:nowrap}
+.controls{display:grid;grid-template-columns:1fr 190px 190px;gap:12px;margin-bottom:18px}
+.controls input,.controls select,.field input,.field textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);border-radius:16px;padding:14px 16px;outline:none}.controls select option{color:#111}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}.chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 14px;border-radius:999px;font-weight:850}.chip.active{background:var(--accent);color:#201006;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:20px;box-shadow:0 16px 44px rgba(0,0,0,.28);transform-style:preserve-3d;transition:transform .18s,border-color .18s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at var(--mx,50%) var(--my,20%),rgba(255,207,63,.22),transparent 35%);pointer-events:none}
+.card:hover{border-color:rgba(255,207,63,.65)}
+.pemoji{font-size:72px;height:112px;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,207,63,.2),transparent 65%);border-radius:20px;transform:translateZ(28px)}
+.discount{position:absolute;top:14px;left:14px;background:var(--green);color:#062b18;font-weight:950;padding:5px 9px;border-radius:999px;font-size:12px;z-index:2}
+.wish{position:absolute;top:12px;right:12px;border:0;background:rgba(255,255,255,.1);color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;z-index:2}.wish.on{color:#ff5a7a}
+.card h3{margin:16px 0 5px;font-size:20px}.meta,.desc{color:var(--muted);font-size:14px;line-height:1.45}.rating{color:var(--accent);font-weight:900}
+.buyrow{display:flex;align-items:center;justify-content:space-between;margin-top:16px}.mrp{text-decoration:line-through;color:var(--muted);font-size:14px;margin-left:6px}
+.add{border:0;background:var(--accent);color:#201006;font-weight:950;padding:11px 16px;border-radius:999px;transition:.2s}.add:hover{transform:translateY(-2px) scale(1.04)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.combo{padding:26px;border-radius:28px;background:linear-gradient(145deg,#2b1230,#170b1e);border:1px solid var(--line)}.combo .big{font-size:52px}.combo h3{font-size:26px;margin:10px 0}
+.testis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.testi{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:24px;color:var(--muted);line-height:1.6}.testi b{color:var(--text)}
+footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;color:var(--muted)}
+.drawerwrap,.modalwrap{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.66);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.3s}
+.drawerwrap.open,.modalwrap.open{opacity:1;pointer-events:auto}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(460px,100%);background:#180c20;border-left:1px solid var(--line);padding:24px;overflow:auto;transform:translateX(105%);transition:.38s cubic-bezier(.2,.9,.25,1)}
+.drawerwrap.open .drawer{transform:none}
+.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:rgba(255,255,255,.1);color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px}
+.cartitem{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cartitem .e{font-size:38px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:7px}.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;font-weight:900}
+.coupon{display:flex;gap:8px;margin:20px 0}.coupon input{flex:1;background:rgba(255,255,255,.07);border:1px dashed rgba(255,207,63,.6);color:#fff;border-radius:14px;padding:12px;text-transform:uppercase}
+.tickets{display:flex;gap:8px;flex-wrap:wrap}.ticket{border:1px dashed var(--accent);background:rgba(255,207,63,.1);color:var(--accent);padding:8px 11px;border-radius:999px;font-weight:900}
+.bill{margin:20px 0;padding:18px;background:rgba(255,255,255,.06);border-radius:18px}.bill div{display:flex;justify-content:space-between;margin:9px 0;color:var(--muted)}.bill .total{color:#fff;font-size:20px;font-weight:950;border-top:1px solid var(--line);padding-top:12px}
+.progress{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--accent));transition:.4s}
+.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:13px;font-weight:800;margin-bottom:6px}.field textarea{min-height:76px;resize:vertical}
+.payopts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.payopt{border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;border-radius:16px;padding:13px 6px;font-weight:900}.payopt.active{border-color:var(--accent);background:rgba(255,207,63,.16);color:var(--accent)}
+.wide{width:100%;margin-top:16px}.msg{min-height:22px;color:var(--green);font-weight:800}.msg.err{color:#ff7a7a}
+.modal{position:absolute;left:50%;top:50%;width:min(440px,calc(100% - 28px));max-height:92vh;overflow:auto;transform:translate(-50%,-46%) scale(.96);background:#1d1025;border:1px solid var(--line);border-radius:30px;padding:28px;text-align:center;box-shadow:var(--shadow);transition:.32s}
+.modalwrap.open .modal{transform:translate(-50%,-50%) scale(1)}
+.demo{display:inline-block;background:#ffcf3f;color:#201006;font-weight:950;font-size:12px;padding:5px 10px;border-radius:999px;letter-spacing:.08em}
+.qr{width:218px;height:218px;margin:20px auto;background:#fff;padding:14px;border-radius:20px;display:grid;grid-template-columns:repeat(21,1fr);grid-template-rows:repeat(21,1fr);position:relative;overflow:hidden}
+.qr i{background:#111}.qr i.off{background:#fff}.scan{position:absolute;left:10px;right:10px;height:3px;background:#ff5a3c;box-shadow:0 0 18px #ff5a3c;animation:scan 1.8s ease-in-out infinite}@keyframes scan{50%{top:88%}0%,100%{top:10%}}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.apps button{padding:12px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#fff;font-weight:950}
+.successicon{font-size:76px;animation:success .7s cubic-bezier(.2,1.6,.4,1)}@keyframes success{from{transform:scale(.2) rotate(-25deg);opacity:0}}
+.trackline{height:8px;background:rgba(255,255,255,.12);border-radius:99px;margin:38px 8px 12px;position:relative}.rider{position:absolute;top:-31px;left:0;font-size:34px;animation:ride 3.2s ease-in-out infinite alternate}@keyframes ride{to{left:calc(100% - 38px)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);z-index:90;background:#fff;color:#160a1c;font-weight:950;padding:14px 20px;border-radius:999px;box-shadow:var(--shadow);transition:.35s}.toast.show{transform:translate(-50%,0)}
+.empty{text-align:center;color:var(--muted);padding:44px 10px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:42px}.stage{height:410px}.grid{grid-template-columns:repeat(2,1fr)}.combos,.testis{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}.floatcard{width:205px}.fc2{right:0}.stats{gap:16px}.flash{align-items:flex-start;flex-direction:column}h1{font-size:64px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="nav"><a class="logo" href="#">Local<span>Kart</span></a><div class="navlinks"><a href="#shop">Shop</a><a href="#combos">Combos</a><a href="#reviews">Reviews</a></div><button class="cartbtn" id="openCart">Cart <span class="badge" id="cartCount">0</span></button></nav></header>
+
+<main>
+<div class="hero">
+ <div class="reveal visible">
+  <div class="eyebrow">Your neighbourhood store, online</div>
+  <h1>Fresh.<br><em>Fast.</em><br>Local.</h1>
+  <p>Groceries, snacks and daily essentials from your local shop — with smart offers, coupons and doorstep delivery.</p>
+  <div class="cta"><a class="btn primary" href="#shop">Shop now ↓</a><a class="btn" href="#combos">View combos</a></div>
+  <div class="stats"><div><b>22+</b><span>products</span></div><div><b>4.5★</b><span>avg rating</span></div><div><b>₹499+</b><span>free delivery</span></div></div>
+ </div>
+ <div class="stage" id="stage" aria-hidden="true">
+  <div class="floatcard fc1" data-depth="18"><div class="emoji">🍅</div><h3>Tomato Desi</h3><p>Farm fresh · 1 kg</p><div class="price">₹38</div></div>
+  <div class="floatcard fc2" data-depth="-24"><div class="emoji">☕</div><h3>Filter Coffee</h3><p>Coimbatore style · 500 g</p><div class="price">₹180</div></div>
+  <div class="floatcard fc3" data-depth="12"><div class="emoji">🍌</div><h3>Banana Chips</h3><p>Coconut-oil fried</p><div class="price">₹70</div></div>
+ </div>
+</div>
+
+<div class="marquee"><div class="track" id="marquee"></div></div>
+
+<section>
+ <div class="flash reveal"><div><div class="eyebrow">⚡ Flash sale</div><h2>Today's biggest drops</h2><p>Use WELCOME10 for 10% off or FIRST50 for ₹50 off above ₹299.</p></div><div class="timer" id="timer">--:--:--</div></div>
+</section>
+
+<section id="shop">
+ <div class="sectionhead reveal"><div><div class="eyebrow">Shop</div><h2>Picked for your home</h2></div><p class="sub" id="resultCount"></p></div>
+ <div class="controls">
+  <input id="search" type="search" placeholder="Search rice, coffee, soap…" aria-label="Search products">
+  <select id="sort" aria-label="Sort products"><option value="popular">Most popular</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rating">Top rated</option><option value="discount">Biggest discount</option></select>
+  <select id="categorySelect" aria-label="Category"></select>
+ </div>
+ <div class="chips" id="chips"></div>
+ <div class="grid" id="productGrid"></div>
+ <div class="empty" id="empty" hidden>No products found. Try another search.</div>
+</section>
+
+<section id="combos">
+ <div class="sectionhead reveal"><div><div class="eyebrow">Save more</div><h2>Combo deals</h2></div></div>
+ <div class="combos" id="comboGrid"></div>
+</section>
+
+<section id="reviews">
+ <div class="sectionhead reveal"><div><div class="eyebrow">Neighbours say</div><h2>Loved locally</h2></div></div>
+ <div class="testis">
+  <div class="testi reveal">★★★★★<br>“Coffee powder taste super. Delivery also fast.”<br><br><b>Priya · Saravanampatti</b></div>
+  <div class="testi reveal">★★★★★<br>“Coupon use panni nalla save panninen. App romba smooth.”<br><br><b>Arun · Vellalore</b></div>
+  <div class="testi reveal">★★★★☆<br>“Fresh vegetables, correct weight, neat packing.”<br><br><b>Meena · Singanallur</b></div>
+ </div>
+</section>
+</main>
+
+<footer><b>LocalKart</b> · Portfolio demo by Guruprakash · Demo payment only — no real money moves.</footer>
+
+<div class="drawerwrap" id="drawerWrap" aria-hidden="true">
+ <aside class="drawer" aria-label="Cart and checkout">
+  <div class="drawerhead"><h2 style="font-size:38px">Your cart</h2><button class="close" id="closeCart" aria-label="Close cart">×</button></div>
+  <p class="sub" id="freeMsg"></p><div class="progress"><i id="freeBar" style="width:0%"></i></div>
+  <div id="cartItems"></div>
+  <div class="coupon"><input id="couponInput" placeholder="Coupon code" aria-label="Coupon code"><button class="btn primary" id="applyCoupon">Apply</button></div>
+  <div class="tickets"><button class="ticket" data-coupon="WELCOME10">WELCOME10 · 10% off</button><button class="ticket" data-coupon="FIRST50">FIRST50 · ₹50 off ₹299+</button></div>
+  <p class="msg" id="couponMsg"></p>
+  <div class="bill" id="bill"></div>
+
+  <h3>Checkout</h3>
+  <div class="field"><label for="name">Name</label><input id="name" placeholder="Your name" autocomplete="name"></div>
+  <div class="field"><label for="phone">Phone</label><input id="phone" placeholder="10-digit mobile number" inputmode="tel" autocomplete="tel"></div>
+  <div class="field"><label for="address">Delivery address</label><textarea id="address" placeholder="Door no, street, area"></textarea></div>
+  <div class="field"><label>Payment</label><div class="payopts" id="payOpts">
+   <button class="payopt active" data-pay="UPI">UPI</button><button class="payopt" data-pay="COD">Cash</button><button class="payopt" data-pay="Card">Card</button>
+  </div></div>
+  <p class="msg err" id="checkoutMsg"></p>
+  <button class="btn primary wide" id="placeOrder">Place order</button>
+ </aside>
+</div>
+
+<div class="modalwrap" id="upiWrap" aria-hidden="true">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="upiTitle">
+  <span class="demo">DEMO MODE</span>
+  <h2 id="upiTitle" style="font-size:38px;margin-top:14px">Pay with UPI</h2>
+  <p class="sub">Scan with any UPI app. This is a demo QR — no real payment will happen.</p>
+  <div class="qr" id="qr"><div class="scan"></div></div>
+  <div class="price" id="upiAmount">₹0</div>
+  <p><b>localkart@upi</b> <button class="ticket" id="copyUpi">Copy</button></p>
+  <div class="apps"><button data-app="GPay">GPay</button><button data-app="PhonePe">PhonePe</button><button data-app="Paytm">Paytm</button></div>
+  <p class="sub" id="upiTimer">Payment window: 05:00</p>
+  <button class="btn primary wide" id="paidBtn">I have paid</button>
+  <button class="btn wide" id="cancelUpi">Cancel</button>
+ </div>
+</div>
+
+<div class="modalwrap" id="successWrap" aria-hidden="true">
+ <div class="modal" role="dialog" aria-modal="true">
+  <div class="successicon">🎉</div><h2 style="font-size:42px">Order placed!</h2>
+  <p class="sub" id="successText"></p>
+  <div class="trackline"><div class="rider">🛵</div></div>
+  <p><b>Packing now</b> → On the way → Delivered</p>
+  <p class="sub">Estimated delivery: 35 minutes</p>
+  <button class="btn primary wide" id="doneBtn">Continue shopping</button>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const PRODUCTS=[
+["Ponni Boiled Rice","Grocery","Premium ponni rice for daily meals",62,75,"1 kg","🍚",4.5],
+["Toor Dal","Grocery","Unpolished toor dal, rich in protein",145,170,"1 kg","🫘",4.4],
+["Sunflower Oil","Grocery","Light refined sunflower cooking oil",135,160,"1 L","🫙",4.3],
+["Whole Wheat Atta","Grocery","Stone-ground whole wheat flour",48,58,"1 kg","🌾",4.4],
+["Sugar","Grocery","Fine crystal sugar",45,52,"1 kg","🧂",4.2],
+["Filter Coffee Powder","Beverages","80:20 coffee chicory blend, Coimbatore style",180,220,"500 g","☕",4.7],
+["Assam Tea Leaves","Beverages","Strong CTC tea leaves",140,165,"500 g","🍵",4.5],
+["Fresh Milk","Dairy","Pasteurised toned milk, delivered daily",30,32,"500 ml","🥛",4.6],
+["Curd Cup","Dairy","Thick set curd, no added preservatives",35,40,"400 g","🍶",4.5],
+["Paneer","Dairy","Fresh soft paneer made every morning",95,110,"200 g","🧀",4.6],
+["Banana Robusta","Fruits & Veg","Naturally ripened robusta bananas",55,70,"1 dozen","🍌",4.3],
+["Tomato Desi","Fruits & Veg","Farm fresh desi tomatoes",38,50,"1 kg","🍅",4.2],
+["Onion","Fruits & Veg","Rose onions, well cured",42,55,"1 kg","🧅",4.1],
+["Potato","Fruits & Veg","All-purpose potatoes for curry and fry",35,45,"1 kg","🥔",4.2],
+["Masala Mixture","Snacks","Crunchy spicy mixture, tea-time favourite",60,75,"200 g","🥨",4.4],
+["Banana Chips","Snacks","Coconut-oil fried banana chips",70,85,"200 g","🍟",4.6],
+["Groundnut Chikki","Snacks","Jaggery peanut chikki bars",50,60,"200 g","🍬",4.5],
+["Dishwash Gel","Household","Lemon dishwash gel, cuts grease fast",99,120,"500 ml","🧽",4.3],
+["Detergent Powder","Household","Top-load detergent with stain guard",115,140,"1 kg","🧺",4.4],
+["Herbal Shampoo","Personal Care","Amla and hibiscus herbal shampoo",149,199,"340 ml","🧴",4.5],
+["Sandal Soap","Personal Care","Sandalwood bathing soap, pack of 3",105,135,"3 x 100 g","🧼",4.4],
+["Turmeric Powder","Grocery","High-curcumin turmeric powder",42,55,"200 g","🟡",4.6]
+].map((p,i)=>({id:i+1,name:p[0],category:p[1],desc:p[2],price:p[3],mrp:p[4],unit:p[5],emoji:p[6],rating:p[7]}));
+const COMBOS=[
+{name:"Breakfast Combo",emoji:"🌅",ids:[6,8,11],note:"Coffee, milk and bananas"},
+{name:"Kitchen Starter",emoji:"🍳",ids:[1,2,3,22],note:"Rice, dal, oil and turmeric"},
+{name:"Tea-Time Pack",emoji:"🫖",ids:[7,15,16],note:"Tea, mixture and banana chips"}
+];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+let cart=new Map(JSON.parse(localStorage.getItem("localkart-cart")||"[]"));
+let wishlist=new Set(JSON.parse(localStorage.getItem("localkart-wishlist")||"[]"));
+let category="All",coupon=null,payment="UPI",upiInterval=null,orderNo=1000+Math.floor(Math.random()*8000);
+
+function save(){localStorage.setItem("localkart-cart",JSON.stringify([...cart]));localStorage.setItem("localkart-wishlist",JSON.stringify([...wishlist]))}
+function toast(text){const t=$("#toast");t.textContent=text;t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2200)}
+function discount(p){return Math.round((1-p.price/p.mrp)*100)}
+
+function renderCategories(){
+ const cats=["All",...new Set(PRODUCTS.map(p=>p.category))];
+ $("#categorySelect").innerHTML=cats.map(c=>`<option ${c===category?"selected":""}>${c}</option>`).join("");
+ $("#chips").innerHTML=cats.map(c=>`<button class="chip ${c===category?"active":""}" data-cat="${c}">${c}</button>`).join("");
+ $$(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderCategories();renderProducts()});
+}
+function filtered(){
+ const q=$("#search").value.trim().toLowerCase(),sort=$("#sort").value;
+ let list=PRODUCTS.filter(p=>(category==="All"||p.category===category)&&(!q||(p.name+" "+p.category+" "+p.desc).toLowerCase().includes(q)));
+ const sorts={popular:(a,b)=>b.rating-a.rating,low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,rating:(a,b)=>b.rating-a.rating,discount:(a,b)=>discount(b)-discount(a)};
+ return list.sort(sorts[sort]);
+}
+function renderProducts(){
+ const list=filtered();
+ $("#resultCount").textContent=list.length+" products";
+ $("#empty").hidden=list.length>0;
+ $("#productGrid").innerHTML=list.map(p=>`
+ <article class="card reveal visible" data-card>
+  <span class="discount">${discount(p)}% OFF</span>
+  <button class="wish ${wishlist.has(p.id)?"on":""}" data-wish="${p.id}" aria-label="Wishlist ${p.name}">${wishlist.has(p.id)?"♥":"♡"}</button>
+  <div class="pemoji">${p.emoji}</div>
+  <h3>${p.name}</h3><div class="meta">${p.category} · ${p.unit} · <span class="rating">★ ${p.rating}</span></div>
+  <p class="desc">${p.desc}</p>
+  <div class="buyrow"><div><span class="price">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span></div>
+  <button class="add" data-add="${p.id}">Add +</button></div>
+ </article>`).join("");
+ $$("[data-add]").forEach(b=>b.onclick=()=>addToCart(+b.dataset.add));
+ $$("[data-wish]").forEach(b=>b.onclick=()=>{const id=+b.dataset.wish;wishlist.has(id)?wishlist.delete(id):wishlist.add(id);save();renderProducts();toast(wishlist.has(id)?"Saved to wishlist ♥":"Removed from wishlist")});
+ attachTilt();
+}
+function renderCombos(){
+ $("#comboGrid").innerHTML=COMBOS.map((c,i)=>{
+  const items=c.ids.map(id=>PRODUCTS.find(p=>p.id===id));
+  const total=items.reduce((s,p)=>s+p.price,0),mrp=items.reduce((s,p)=>s+p.mrp,0);
+  return `<div class="combo reveal"><div class="big">${c.emoji}</div><h3>${c.name}</h3><p class="sub">${c.note}</p><p>${items.map(p=>p.emoji+" "+p.name).join("<br>")}</p><div class="buyrow"><div><span class="price">${money(total)}</span><span class="mrp">${money(mrp)}</span></div><button class="add" data-combo="${i}">Add combo</button></div></div>`;
+ }).join("");
+ $$("[data-combo]").forEach(b=>b.onclick=()=>{COMBOS[+b.dataset.combo].ids.forEach(id=>cart.set(id,(cart.get(id)||0)+1));save();renderCart();toast("Combo added to cart 🎉");openCart()});
+}
+function totals(){
+ let subtotal=0,savings=0,count=0;
+ cart.forEach((qty,id)=>{const p=PRODUCTS.find(x=>x.id===id);subtotal+=p.price*qty;savings+=(p.mrp-p.price)*qty;count+=qty});
+ let couponOff=0;
+ if(coupon==="WELCOME10")couponOff=Math.round(subtotal*.10);
+ if(coupon==="FIRST50"&&subtotal>=299)couponOff=50;
+ const delivery=subtotal===0?0:(subtotal-couponOff>=499?0:40);
+ return{subtotal,savings,count,couponOff,delivery,total:Math.max(0,subtotal-couponOff+delivery)};
+}
+function addToCart(id){
+ cart.set(id,(cart.get(id)||0)+1);save();renderCart();
+ const badge=$("#cartCount");badge.classList.remove("pop");void badge.offsetWidth;badge.classList.add("pop");
+ toast(PRODUCTS.find(p=>p.id===id).name+" added to cart");
+}
+function setQty(id,qty){qty<=0?cart.delete(id):cart.set(id,qty);save();renderCart()}
+function renderCart(){
+ const t=totals();$("#cartCount").textContent=t.count;
+ $("#freeBar").style.width=Math.min(100,(t.subtotal/499)*100)+"%";
+ $("#freeMsg").textContent=t.subtotal>=499?"🎉 You unlocked FREE delivery!":"Add "+money(499-t.subtotal)+" more for free delivery";
+ $("#cartItems").innerHTML=t.count?[...cart].map(([id,qty])=>{const p=PRODUCTS.find(x=>x.id===id);return `
+  <div class="cartitem"><div class="e">${p.emoji}</div><div><b>${p.name}</b><div class="meta">${money(p.price)} · ${p.unit}</div>
+  <div class="qty"><button data-dec="${id}">−</button><b>${qty}</b><button data-inc="${id}">+</button></div></div>
+  <b>${money(p.price*qty)}</b></div>`}).join(""):`<div class="empty">🛒<br>Your cart is empty.<br>Add something fresh!</div>`;
+ $$("[data-inc]").forEach(b=>b.onclick=()=>setQty(+b.dataset.inc,(cart.get(+b.dataset.inc)||0)+1));
+ $$("[data-dec]").forEach(b=>b.onclick=()=>setQty(+b.dataset.dec,(cart.get(+b.dataset.dec)||0)-1));
+ $("#bill").innerHTML=`
+  <div><span>Subtotal</span><b>${money(t.subtotal)}</b></div>
+  <div><span>You save</span><b style="color:var(--green)">−${money(t.savings)}</b></div>
+  ${t.couponOff?`<div><span>Coupon ${coupon}</span><b style="color:var(--green)">−${money(t.couponOff)}</b></div>`:""}
+  <div><span>Delivery</span><b>${t.delivery?money(t.delivery):"FREE"}</b></div>
+  <div class="total"><span>Total</span><span>${money(t.total)}</span></div>`;
+ $("#placeOrder").textContent=t.count?`Place order · ${money(t.total)}`:"Place order";
+}
+function applyCoupon(code){
+ code=(code||"").trim().toUpperCase();const t=totals(),msg=$("#couponMsg");
+ if(!code)return;
+ if(code==="FIRST50"&&t.subtotal<299){coupon=null;msg.className="msg err";msg.textContent="FIRST50 needs a subtotal of ₹299 or more."}
+ else if(["WELCOME10","FIRST50"].includes(code)){coupon=code;msg.className="msg";msg.textContent="✅ "+code+" applied!"}
+ else{coupon=null;msg.className="msg err";msg.textContent="That coupon is not valid. Try WELCOME10."}
+ $("#couponInput").value=code;renderCart();
+}
+function openCart(){$("#drawerWrap").classList.add("open");$("#drawerWrap").setAttribute("aria-hidden","false")}
+function closeCart(){$("#drawerWrap").classList.remove("open");$("#drawerWrap").setAttribute("aria-hidden","true")}
+function openModal(id){$(id).classList.add("open");$(id).setAttribute("aria-hidden","false")}
+function closeModal(id){$(id).classList.remove("open");$(id).setAttribute("aria-hidden","true")}
+
+function drawQR(){
+ const qr=$("#qr");qr.querySelectorAll("i").forEach(x=>x.remove());
+ let seed=987654321;const rand=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+ const finder=(x,y)=>x<7&&y<7||x>13&&y<7||x<7&&y>13;
+ for(let y=0;y<21;y++)for(let x=0;x<21;x++){
+  const i=document.createElement("i");let on=rand()>.52;
+  if(finder(x,y)){const lx=x>13?x-14:x,ly=y>13?y-14:y;on=lx===0||lx===6||ly===0||ly===6||(lx>=2&&lx<=4&&ly>=2&&ly<=4)}
+  if(!on)i.className="off";qr.appendChild(i);
+ }
+}
+function startUpi(){
+ const t=totals();$("#upiAmount").textContent=money(t.total);drawQR();openModal("#upiWrap");
+ let left=300;clearInterval(upiInterval);
+ const tick=()=>{$("#upiTimer").textContent="Payment window: "+String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");if(left--<=0){clearInterval(upiInterval);closeModal("#upiWrap");toast("UPI window expired. Try again.")}};
+ tick();upiInterval=setInterval(tick,1000);
+}
+function finishOrder(){
+ const t=totals();orderNo++;
+ $("#successText").innerHTML=`Order <b>#${orderNo}</b> · ${money(t.total)} · Paid via ${payment}${payment==="UPI"?" (demo)":""}<br>We are packing your items now.`;
+ cart.clear();coupon=null;$("#couponInput").value="";$("#couponMsg").textContent="";save();renderCart();closeCart();openModal("#successWrap");
+}
+function validateCheckout(){
+ const t=totals(),msg=$("#checkoutMsg");
+ if(!t.count){msg.textContent="Your cart is empty.";return false}
+ if($("#name").value.trim().length<2){msg.textContent="Please enter your name.";return false}
+ if(!/^[6-9]\d{9}$/.test($("#phone").value.trim())){msg.textContent="Please enter a valid 10-digit mobile number.";return false}
+ if($("#address").value.trim().length<10){msg.textContent="Please enter your full delivery address.";return false}
+ msg.textContent="";return true;
+}
+
+function attachTilt(){
+ $$("[data-card]").forEach(card=>{
+  card.onpointermove=e=>{
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   card.style.setProperty("--mx",x*100+"%");card.style.setProperty("--my",y*100+"%");
+   card.style.transform=`perspective(800px) rotateX(${(0.5-y)*8}deg) rotateY(${(x-0.5)*10}deg) translateY(-4px)`;
+  };
+  card.onpointerleave=()=>card.style.transform="";
+ });
+}
+function initReveal(){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.12});
+ $$(".reveal").forEach(el=>io.observe(el));
+}
+function tickTimer(){
+ const end=new Date();end.setHours(23,59,59,999);let s=Math.max(0,Math.floor((end-Date.now())/1000));
+ $("#timer").textContent=[s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+}
+
+$("#marquee").innerHTML=Array(2).fill(["Free delivery ₹499+","WELCOME10 = 10% off","Fresh every morning","UPI · Cash · Card","LocalKart"].map(x=>`<span>✦ ${x}</span>`).join("")).join("");
+$("#search").addEventListener("input",renderProducts);
+$("#sort").addEventListener("change",renderProducts);
+$("#categorySelect").addEventListener("change",e=>{category=e.target.value;renderCategories();renderProducts()});
+$("#openCart").onclick=openCart;$("#closeCart").onclick=closeCart;
+$("#drawerWrap").addEventListener("click",e=>{if(e.target.id==="drawerWrap")closeCart()});
+$("#applyCoupon").onclick=()=>applyCoupon($("#couponInput").value);
+$$("[data-coupon]").forEach(b=>b.onclick=()=>applyCoupon(b.dataset.coupon));
+$$(".payopt").forEach(b=>b.onclick=()=>{payment=b.dataset.pay;$$(".payopt").forEach(x=>x.classList.toggle("active",x===b))});
+$("#placeOrder").onclick=()=>{if(!validateCheckout())return;payment==="UPI"?startUpi():finishOrder()};
+$("#cancelUpi").onclick=()=>{clearInterval(upiInterval);closeModal("#upiWrap")};
+$("#paidBtn").onclick=()=>{const b=$("#paidBtn");b.textContent="Verifying payment…";b.disabled=true;setTimeout(()=>{clearInterval(upiInterval);closeModal("#upiWrap");b.textContent="I have paid";b.disabled=false;finishOrder()},1100)};
+$("#copyUpi").onclick=async()=>{try{await navigator.clipboard.writeText("localkart@upi");toast("UPI ID copied")}catch{toast("UPI ID: localkart@upi")}};
+$$("[data-app]").forEach(b=>b.onclick=()=>toast(b.dataset.app+" selected (demo)"));
+$("#doneBtn").onclick=()=>closeModal("#successWrap");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeModal("#upiWrap");closeModal("#successWrap")}});
+$("#stage").addEventListener("pointermove",e=>{
+ const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ $$(".floatcard").forEach(c=>{const d=+c.dataset.depth;c.style.translate=`${x*d}px ${y*d}px`});
+});
+
+renderCategories();renderProducts();renderCombos();renderCart();initReveal();tickTimer();setInterval(tickTimer,1000);
+</script>
+</body>
+</html>
