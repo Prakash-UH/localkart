@@ -13,6 +13,19 @@ The project source is provided in `localkart.zip` in this repository — downloa
 - User accounts with sign-in
 - Admin dashboard for managing products and orders
 
+## New features
+
+- Dark 3D UI
+- Animations
+- Coupons
+- UPI demo payment
+- Reviews
+- Flash sale
+- Recommendations
+- Live tracking
+- Combo deals
+- Admin dashboard
+
 ## Tech stack
 
 - HTML
@@ -39,3 +52,7 @@ The project source is provided in `localkart.zip` in this repository — downloa
 | --- | --- | --- |
 | User | user@localkart.test | user123 |
 | Admin | admin@localkart.test | admin123 |
+
+## Available for sale / freelance customisation
+
+This project is available for sale, and freelance customisation is available on request. To enquire, please contact me via GitHub: [@Prakash-UH](https://github.com/Prakash-UH).
