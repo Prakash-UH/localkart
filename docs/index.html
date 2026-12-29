@@ -109,10 +109,67 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:42px}.stage{height:410px}.grid{grid-template-columns:repeat(2,1fr)}.combos,.testis{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.navlinks{display:none}}
 @media(max-width:540px){.grid{grid-template-columns:1fr}.floatcard{width:205px}.fc2{right:0}.stats{gap:16px}.flash{align-items:flex-start;flex-direction:column}h1{font-size:64px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ===== Premium 3D upgrade ===== */
+html,body{overflow-x:clip}
+.nav{max-width:1280px;white-space:nowrap}.logo,.navlinks a,.adminbtn,.cartbtn{white-space:nowrap}
+.navlinks a{color:#e8d5e6}.navlinks a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.hero{max-width:1280px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px}
+h1{overflow-wrap:normal;word-break:normal;hyphens:none}
+@media(min-width:921px) and (max-width:1440px){h1{font-size:clamp(56px,6.4vw,92px)}.hero{padding-top:44px;min-height:0}}
+@media(min-width:1441px){h1{font-size:clamp(72px,5.4vw,108px)}}
+@media(max-height:780px) and (min-width:921px){h1{font-size:clamp(52px,5.8vw,80px)}.hero{padding-top:34px}}
+.stage{height:auto;min-height:540px}
+.basket-card{position:relative;border-radius:32px;padding:18px;background:linear-gradient(160deg,rgba(255,207,63,.14),rgba(255,255,255,.04) 45%,rgba(255,90,60,.1));border:1px solid rgba(255,207,63,.35);box-shadow:var(--shadow);overflow:hidden}
+.basket-card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 300px at 50% 32%,rgba(255,207,63,.22),transparent 65%);pointer-events:none}
+#basket3d{position:relative;height:330px;border-radius:24px;overflow:hidden;cursor:grab;touch-action:pan-y}
+#basket3d:active{cursor:grabbing}
+#basket3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.basket-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px}
+.stage.webgl-on .basket-fallback{display:none}
+.drag-hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#ffe9a8;font-size:11px;font-weight:950;letter-spacing:.14em;padding:6px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;z-index:3}
+.featured{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.featured h3{margin:2px 0;font-size:24px}.featured .meta{font-size:13px}
+.hero-chips{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.hero-chip{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);border-radius:999px;padding:11px 10px;font-weight:900;min-height:44px;transition:.2s}
+.hero-chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#201006;border-color:transparent}
+.pvisual{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#241228;transform:translateZ(30px);box-shadow:0 18px 34px rgba(0,0,0,.4)}
+.pvisual img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.card:hover .pvisual img,.combo:hover .pvisual img{transform:scale(1.08)}
+.pvisual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45));pointer-events:none}
+.pvisual .fallback-emoji{position:absolute;inset:0;display:grid;place-items:center;font-size:72px;z-index:-1}
+.price-badge{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.62);backdrop-filter:blur(6px);color:#ffe9a8;font-weight:950;padding:6px 11px;border-radius:999px;transform:translateZ(46px)}
+.rating-badge{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.62);color:#fff;font-weight:900;padding:6px 10px;border-radius:999px;font-size:13px}
+.card h3{transform:translateZ(24px)}.card .buyrow{transform:translateZ(34px)}
+.card,.combo,.testi,.flash,.stat-card{transform-style:preserve-3d;will-change:transform}
+.combo{position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+.combo:hover{border-color:rgba(255,207,63,.6)}
+.combo .pvisual{margin-bottom:16px}
+.combo-items{color:var(--muted);line-height:1.7}
+.thumb{width:58px;height:58px;border-radius:16px;object-fit:cover;display:block;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.admin-row .thumb{width:52px;height:52px}
+.btn,.add,.cartbtn,.adminbtn,.chip,.hero-chip{box-shadow:0 5px 0 rgba(0,0,0,.35)}
+.btn:active,.add:active,.cartbtn:active,.chip:active,.hero-chip:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+#productGrid.flip{animation:pageFlip .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes pageFlip{0%{opacity:.2;transform:perspective(1200px) rotateY(-7deg) translateX(14px)}100%{opacity:1;transform:none}}
+.reveal{transform:perspective(900px) rotateX(7deg) translateY(34px)}
+.reveal.visible{transform:none}
+h2{will-change:transform}
+.detail-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:22px;display:block}
+.themebtn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:18px;flex:none}
+body.light{--bg:#fff7ed;--panel:#ffffff;--panel2:#fff1de;--text:#2a1408;--muted:#7a5c48;--line:rgba(90,50,10,.16);background:radial-gradient(900px 500px at 85% -10%,#ffd9a8 0,transparent 55%),#fff7ed}
+body.light .top{background:rgba(255,247,237,.85)}
+body.light .card,body.light .combo,body.light .admin-panel{background:linear-gradient(160deg,#fff,#fff3e2)}
+body.light .drawer,body.light .modal{background:#fffaf2}
+body.light .controls input,body.light .controls select,body.light .field input,body.light .field textarea{background:#fff}
+@media(max-width:900px){.stage{min-height:0}#basket3d{height:300px}.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){h1{font-size:clamp(52px,15vw,64px)}.nav{gap:10px;padding:12px 14px}.logo{font-size:23px}.adminbtn{padding:10px}.cartbtn{padding:10px 12px}.hero-chips{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#productGrid.flip{animation:none}.pvisual img{transition:none}}
 </style>
 </head>
 <body>
-<header class="top"><nav class="nav"><a class="logo" href="#">Local<span>Kart</span></a><div class="navlinks"><a href="#shop">Shop</a><a href="#combos">Combos</a><a href="#reviews">Reviews</a></div><button class="adminbtn" id="adminBtn" type="button">🔐 Admin</button><button class="cartbtn" id="openCart">Cart <span class="badge" id="cartCount">0</span></button></nav></header>
+<header class="top"><nav class="nav"><a class="logo" href="#">Local<span>Kart</span></a><div class="navlinks"><a href="#shop">Shop</a><a href="#combos">Combos</a><a href="#reviews">Reviews</a></div><button class="themebtn" id="themeBtn" type="button" aria-label="Toggle light or dark mode">🌙</button><button class="adminbtn" id="adminBtn" type="button">🔐 Admin</button><button class="cartbtn" id="openCart">Cart <span class="badge" id="cartCount">0</span></button></nav></header>
 
 <main>
 <div class="hero">
@@ -123,10 +180,23 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
   <div class="cta"><a class="btn primary" href="#shop">Shop now ↓</a><a class="btn" href="#combos">View combos</a></div>
   <div class="stats"><div><b>22+</b><span>products</span></div><div><b>4.5★</b><span>avg rating</span></div><div><b>₹499+</b><span>free delivery</span></div></div>
  </div>
- <div class="stage" id="stage" aria-hidden="true">
-  <div class="floatcard fc1" data-depth="18"><div class="emoji">🍅</div><h3>Tomato Desi</h3><p>Farm fresh · 1 kg</p><div class="price">₹38</div></div>
-  <div class="floatcard fc2" data-depth="-24"><div class="emoji">☕</div><h3>Filter Coffee</h3><p>Coimbatore style · 500 g</p><div class="price">₹180</div></div>
-  <div class="floatcard fc3" data-depth="12"><div class="emoji">🍌</div><h3>Banana Chips</h3><p>Coconut-oil fried</p><div class="price">₹70</div></div>
+ <div class="stage" id="stage">
+  <div class="basket-card">
+   <div id="basket3d" aria-label="3D grocery basket, drag to rotate">
+    <img class="basket-fallback" src="img/grocery-basket.webp" alt="Fresh groceries basket">
+    <span class="drag-hint">DRAG TO ROTATE · 3D</span>
+   </div>
+   <div class="featured">
+    <div><div class="eyebrow" style="font-size:11px">Featured today</div><h3 id="featName">Tomato Desi</h3><div class="meta" id="featMeta">Farm fresh · 1 kg</div></div>
+    <div style="text-align:right"><div class="price" id="featPrice">₹38</div><button class="add" id="featAdd" type="button">Add +</button></div>
+   </div>
+   <div class="hero-chips" id="heroChips">
+    <button class="hero-chip active" type="button" data-feat="veg">🍅 Fresh Veg</button>
+    <button class="hero-chip" type="button" data-feat="dairy">🥛 Dairy</button>
+    <button class="hero-chip" type="button" data-feat="coffee">☕ Coffee</button>
+    <button class="hero-chip" type="button" data-feat="snacks">🍌 Snacks</button>
+   </div>
+  </div>
  </div>
 </div>
 
@@ -267,6 +337,12 @@ footer{border-top:1px solid var(--line);padding:34px 20px;text-align:center;colo
  </div>
 </div>
 
+<div class="modalwrap" id="detailWrap" aria-hidden="true">
+ <div class="modal" role="dialog" aria-modal="true" style="text-align:left">
+  <div class="drawerhead"><span class="demo">PRODUCT</span><button class="close" id="closeDetail" type="button" aria-label="Close product detail">×</button></div>
+  <div id="detailBody" style="margin-top:16px"></div>
+ </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -309,6 +385,11 @@ let category="All",coupon=null,payment="UPI",upiInterval=null,orderNo=1000+Math.
 function save(){localStorage.setItem("localkart-cart",JSON.stringify([...cart]));localStorage.setItem("localkart-wishlist",JSON.stringify([...wishlist]))}
 function toast(text){const t=$("#toast");t.textContent=text;t.classList.add("show");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("show"),2200)}
 function discount(p){return Math.round((1-p.price/p.mrp)*100)}
+const IMG_MAP={"Ponni Boiled Rice":"rice","Toor Dal":"dal","Sunflower Oil":"oil","Whole Wheat Atta":"atta","Sugar":"atta","Filter Coffee Powder":"coffee","Assam Tea Leaves":"tea","Fresh Milk":"dairy","Curd Cup":"dairy","Paneer":"dairy","Banana Robusta":"banana","Tomato Desi":"tomato","Onion":"vegetables","Potato":"vegetables","Masala Mixture":"mixture","Banana Chips":"banana-chips","Groundnut Chikki":"mixture","Dishwash Gel":"household","Detergent Powder":"household","Herbal Shampoo":"personal-care","Sandal Soap":"personal-care","Turmeric Powder":"turmeric","Breakfast Combo":"grocery-basket","Kitchen Starter":"rice","Tea-Time Pack":"tea"};
+const CAT_IMG={"Grocery":"grocery-basket","Beverages":"tea","Dairy":"dairy","Fruits & Veg":"vegetables","Snacks":"mixture","Household":"household","Personal Care":"personal-care"};
+function imgFor(p){return "img/"+(IMG_MAP[p.name]||CAT_IMG[p.category]||"grocery-basket")+".webp"}
+function visualHTML(p,eager){return `<div class="pvisual"><span class="fallback-emoji">${p.emoji}</span><img src="${imgFor(p)}" alt="${p.name}" loading="${eager?"eager":"lazy"}" decoding="async" onerror="this.remove()"><span class="price-badge">${money(p.price)}</span><span class="rating-badge">★ ${p.rating}</span></div>`}
+function thumbHTML(p){return `<img class="thumb" src="${imgFor(p)}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=\'e\'>${p.emoji}</div>'">`}
 
 function renderCategories(){
  const cats=["All",...new Set(PRODUCTS.map(p=>p.category))];
@@ -326,11 +407,12 @@ function renderProducts(){
  const list=filtered();
  $("#resultCount").textContent=list.length+" products";
  $("#empty").hidden=list.length>0;
- $("#productGrid").innerHTML=list.map(p=>`
- <article class="card reveal visible" data-card>
+ const grid=$("#productGrid");grid.classList.remove("flip");void grid.offsetWidth;grid.classList.add("flip");
+ grid.innerHTML=list.map((p,idx)=>`
+ <article class="card reveal visible" data-card data-detail="${p.id}" tabindex="0" aria-label="View ${p.name}">
   <span class="discount">${discount(p)}% OFF</span>
   <button class="wish ${wishlist.has(p.id)?"on":""}" data-wish="${p.id}" aria-label="Wishlist ${p.name}">${wishlist.has(p.id)?"♥":"♡"}</button>
-  <div class="pemoji">${p.emoji}</div>
+  ${visualHTML(p,idx<4)}
   <h3>${p.name}</h3><div class="meta">${p.category} · ${p.unit} · <span class="rating">★ ${p.rating}</span></div>
   <p class="desc">${p.desc}</p>
   <div class="buyrow"><div><span class="price">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span></div>
@@ -338,15 +420,20 @@ function renderProducts(){
  </article>`).join("");
  $$("[data-add]").forEach(b=>b.onclick=()=>addToCart(+b.dataset.add));
  $$("[data-wish]").forEach(b=>b.onclick=()=>{const id=+b.dataset.wish;wishlist.has(id)?wishlist.delete(id):wishlist.add(id);save();renderProducts();toast(wishlist.has(id)?"Saved to wishlist ♥":"Removed from wishlist")});
+ $$("[data-detail]").forEach(c=>{c.onclick=e=>{if(e.target.closest("[data-add],[data-wish]"))return;openDetail(+c.dataset.detail)};c.onkeydown=e=>{if(e.key==="Enter")openDetail(+c.dataset.detail)}});
  attachTilt();
 }
+function openDetail(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+ $("#detailBody").innerHTML=`<img class="detail-img" src="${imgFor(p)}" alt="${p.name}" onerror="this.remove()"><h2 style="font-size:34px;margin:16px 0 6px">${p.name}</h2><div class="meta">${p.category} · ${p.unit} · <span class="rating">★ ${p.rating}</span></div><p class="desc" style="font-size:16px">${p.desc}</p><div class="buyrow"><div><span class="price">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span> <span class="discount" style="position:static">${discount(p)}% OFF</span></div><button class="add" id="detailAdd">Add to cart +</button></div>`;
+ openModal("#detailWrap");$("#detailAdd").onclick=()=>{addToCart(id);closeModal("#detailWrap");openCart()};}
 function renderCombos(){
  $("#comboGrid").innerHTML=COMBOS.map((c,i)=>{
   const items=c.ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
   const total=items.reduce((s,p)=>s+p.price,0),mrp=items.reduce((s,p)=>s+p.mrp,0);
-  return `<div class="combo reveal"><div class="big">${c.emoji}</div><h3>${c.name}</h3><p class="sub">${c.note}</p><p>${items.map(p=>p.emoji+" "+p.name).join("<br>")}</p><div class="buyrow"><div><span class="price">${money(total)}</span><span class="mrp">${money(mrp)}</span></div><button class="add" data-combo="${i}">Add combo</button></div></div>`;
+  return `<div class="combo reveal" data-card>${visualHTML({name:c.name,category:"Grocery",emoji:c.emoji,price:total,rating:"4.6"})}<h3>${c.name}</h3><p class="sub">${c.note}</p><p class="combo-items">${items.map(p=>"✓ "+p.name).join("<br>")}</p><div class="buyrow"><div><span class="price">${money(total)}</span><span class="mrp">${money(mrp)}</span></div><button class="add" data-combo="${i}">Add combo</button></div></div>`;
  }).join("");
  $$("[data-combo]").forEach(b=>b.onclick=()=>{COMBOS[+b.dataset.combo].ids.forEach(id=>cart.set(id,(cart.get(id)||0)+1));save();renderCart();toast("Combo added to cart 🎉");openCart()});
+ attachTilt();
 }
 function totals(){
  let subtotal=0,savings=0,count=0;
@@ -368,7 +455,7 @@ function renderCart(){
  $("#freeBar").style.width=Math.min(100,(t.subtotal/499)*100)+"%";
  $("#freeMsg").textContent=t.subtotal>=499?"🎉 You unlocked FREE delivery!":"Add "+money(499-t.subtotal)+" more for free delivery";
  $("#cartItems").innerHTML=t.count?[...cart].filter(([id])=>PRODUCTS.some(x=>x.id===id)).map(([id,qty])=>{const p=PRODUCTS.find(x=>x.id===id);return `
-  <div class="cartitem"><div class="e">${p.emoji}</div><div><b>${p.name}</b><div class="meta">${money(p.price)} · ${p.unit}</div>
+  <div class="cartitem">${thumbHTML(p)}<div><b>${p.name}</b><div class="meta">${money(p.price)} · ${p.unit}</div>
   <div class="qty"><button data-dec="${id}">−</button><b>${qty}</b><button data-inc="${id}">+</button></div></div>
   <b>${money(p.price*qty)}</b></div>`}).join(""):`<div class="empty">🛒<br>Your cart is empty.<br>Add something fresh!</div>`;
  $$("[data-inc]").forEach(b=>b.onclick=()=>setQty(+b.dataset.inc,(cart.get(+b.dataset.inc)||0)+1));
@@ -443,13 +530,15 @@ function validateCheckout(){
 }
 
 function attachTilt(){
- $$("[data-card]").forEach(card=>{
-  card.onpointermove=e=>{
+ if(!matchMedia("(pointer:fine)").matches||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ $$("[data-card],.testi,.flash").forEach(card=>{
+  if(card._tilt)return;card._tilt=true;let raf=null;
+  card.onpointermove=e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=null;
    const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
    card.style.setProperty("--mx",x*100+"%");card.style.setProperty("--my",y*100+"%");
-   card.style.transform=`perspective(800px) rotateX(${(0.5-y)*8}deg) rotateY(${(x-0.5)*10}deg) translateY(-4px)`;
-  };
-  card.onpointerleave=()=>card.style.transform="";
+   card.style.transform=`perspective(900px) rotateX(${(0.5-y)*7}deg) rotateY(${(x-0.5)*9}deg) translateY(-5px)`;
+  })};
+  card.onpointerleave=()=>{card.style.transform=""};
  });
 }
 function initReveal(){
@@ -477,10 +566,30 @@ $("#copyUpi").onclick=async()=>{try{await navigator.clipboard.writeText("localka
 $$("[data-app]").forEach(b=>b.onclick=()=>toast(b.dataset.app+" selected (demo)"));
 $("#doneBtn").onclick=()=>closeModal("#successWrap");
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCart();closeModal("#upiWrap");closeModal("#successWrap")}});
-$("#stage").addEventListener("pointermove",e=>{
- const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
- $$(".floatcard").forEach(c=>{const d=+c.dataset.depth;c.style.translate=`${x*d}px ${y*d}px`});
-});
+
+/* hero featured chips + theme + parallax */
+const FEAT={veg:{id:12,accent:"#35d07f"},dairy:{id:8,accent:"#7dd3fc"},coffee:{id:6,accent:"#ffb86b"},snacks:{id:16,accent:"#ffcf3f"}};
+let featId=12;
+function setFeat(key){
+ const f=FEAT[key];if(!f)return;const p=PRODUCTS.find(x=>x.id===f.id);if(!p)return;featId=p.id;
+ $("#featName").textContent=p.name;$("#featMeta").textContent=p.desc+" · "+p.unit;$("#featPrice").textContent=money(p.price);
+ $$(".hero-chip").forEach(c=>c.classList.toggle("active",c.dataset.feat===key));
+ document.dispatchEvent(new CustomEvent("lk-variant",{detail:{key,accent:f.accent}}));
+}
+$$(".hero-chip").forEach(c=>c.onclick=()=>setFeat(c.dataset.feat));
+$("#featAdd").onclick=()=>addToCart(featId);
+$("#closeDetail").onclick=()=>closeModal("#detailWrap");
+$("#detailWrap").addEventListener("click",e=>{if(e.target.id==="detailWrap")closeModal("#detailWrap")});
+const savedTheme=localStorage.getItem("localkart-theme");
+if(savedTheme==="light"){document.body.classList.add("light");$("#themeBtn").textContent="☀️"}
+$("#themeBtn").onclick=()=>{const light=document.body.classList.toggle("light");$("#themeBtn").textContent=light?"☀️":"🌙";localStorage.setItem("localkart-theme",light?"light":"dark");toast(light?"Light mode ☀️":"Dark mode 🌙")};
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ let ticking=false;
+ addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
+  $$("section h2,.flash h2").forEach(h=>{const r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;h.style.transform=`translateY(${(r.top-innerHeight/2)*-.03}px)`});
+ })},{passive:true});
+}
+
 
 /* ---------- Separate admin area (demo, browser-local data) ---------- */
 const DEFAULT_PRODUCTS=JSON.parse(JSON.stringify(PRODUCTS));
@@ -535,7 +644,7 @@ function renderAdmin(){
  $("#categoryList").innerHTML=[...new Set(PRODUCTS.map(p=>p.category))].map(c=>`<option value="${escHtml(c)}"></option>`).join("");
  $("#adminProductCount").textContent=PRODUCTS.length+" products currently listed.";
  $("#adminProductList").innerHTML=PRODUCTS.length?PRODUCTS.map(p=>`
-  <div class="admin-row"><div class="e">${escHtml(p.emoji)}</div>
+  <div class="admin-row">${thumbHTML(p)}
    <div><b>${escHtml(p.name)}</b><p>${escHtml(p.category)} · ${escHtml(p.unit)} · ★ ${(+p.rating).toFixed(1)}<br>${money(p.price)} <span class="mrp">${money(p.mrp)}</span> · ${discount(p)}% off</p></div>
    <div class="row-actions"><button class="smallbtn" type="button" data-edit-product="${p.id}">Edit</button><button class="smallbtn danger" type="button" data-delete-product="${p.id}">Delete</button></div>
   </div>`).join(""):`<div class="empty">No products yet. Add your first product.</div>`;
@@ -614,6 +723,83 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal("#adminLo
 updateAdminButton();
 
 renderCategories();renderProducts();renderCombos();renderCart();initReveal();tickTimer();setInterval(tickTimer,1000);
+</script>
+
+<script type="module">
+try{
+ const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+ const wrap=document.getElementById("basket3d"),stage=document.getElementById("stage");
+ const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<680?1.5:2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ wrap.appendChild(renderer.domElement);
+ renderer.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();stage.classList.remove("webgl-on")});
+ const scene=new THREE.Scene();
+ const camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(0,2.6,7.4);camera.lookAt(0,.7,0);
+ scene.add(new THREE.AmbientLight(0xffe6c4,.75));
+ const key=new THREE.PointLight(0xffcf3f,60,30);key.position.set(3,5,4);key.castShadow=true;scene.add(key);
+ const accent=new THREE.PointLight(0x35d07f,34,24);accent.position.set(-4,3,3);scene.add(accent);
+ const rim=new THREE.DirectionalLight(0xff8a5c,1.4);rim.position.set(-3,4,-4);scene.add(rim);
+ const M=(c,r=.45,m=.15)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const group=new THREE.Group();scene.add(group);
+ // basket: rings + slats + base + handle
+ const metal=M(0xd9a441,.32,.85),darkMetal=M(0x8a5a1e,.4,.8);
+ [[1.85,.15],[1.62,.75],[1.38,1.32]].forEach(([rad,y])=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(rad,.045,12,64),metal);ring.rotation.x=Math.PI/2;ring.position.y=y;ring.castShadow=true;group.add(ring)});
+ for(let i=0;i<18;i++){const a=i/18*Math.PI*2;const slat=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,1.35,8),darkMetal);
+  slat.position.set(Math.cos(a)*1.62,.72,Math.sin(a)*1.62);slat.rotation.z=Math.cos(a)*.24;slat.rotation.x=-Math.sin(a)*.24;group.add(slat)}
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.25,.14,48),darkMetal);base.position.y=.1;base.receiveShadow=true;group.add(base);
+ const handle=new THREE.Mesh(new THREE.TorusGeometry(1.55,.05,12,64,Math.PI),metal);handle.position.y=1.35;handle.castShadow=true;group.add(handle);
+ // groceries
+ const add=(mesh,x,y,z)=>{mesh.position.set(x,y,z);mesh.castShadow=true;group.add(mesh);return mesh};
+ // tomatoes
+ [[-.75,1.55,.45],[-.25,1.72,.7],[.15,1.58,.35]].forEach(([x,y,z])=>{add(new THREE.Mesh(new THREE.SphereGeometry(.34,28,22),M(0xe63b2e,.35)),x,y,z);
+  const stem=add(new THREE.Mesh(new THREE.ConeGeometry(.13,.16,8),M(0x2e9e57,.6)),x,y+.34,z);});
+ // bananas (curved torus)
+ [-.15,.12,.38].forEach((off,i)=>{const b=add(new THREE.Mesh(new THREE.TorusGeometry(.62,.13,12,28,Math.PI*.95),M(0xffd23f,.5)),.72+off,1.75,.15-i*.18);b.rotation.set(.4,.3,2.5+i*.18)});
+ // milk carton
+ const carton=add(new THREE.Mesh(new THREE.BoxGeometry(.62,.95,.62),M(0xf4f8ff,.5)),-.95,1.85,-.45);
+ const cartonTop=add(new THREE.Mesh(new THREE.ConeGeometry(.45,.34,4),M(0x3b82f6,.5)),-.95,2.5,-.45);cartonTop.rotation.y=Math.PI/4;
+ const stripe=add(new THREE.Mesh(new THREE.BoxGeometry(.64,.24,.64),M(0x3b82f6,.5)),-.95,1.72,-.45);
+ // coffee cup
+ const cup=add(new THREE.Mesh(new THREE.CylinderGeometry(.3,.23,.62,28),M(0x8a4b21,.55)),.95,1.78,-.55);
+ add(new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.09,28),M(0x3b2110,.6)),.95,2.12,-.55);
+ // leafy greens
+ [[-.35,1.95,-.55],[.25,2.0,-.4],[.62,1.9,-.15]].forEach(([x,y,z])=>{const g=add(new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),M(0x37b24d,.75)),x,y,z);g.scale.y=.62});
+ // rice sack
+ const sack=add(new THREE.Mesh(new THREE.SphereGeometry(.55,24,18),M(0xf3e2b3,.85)),0,1.62,-.72);sack.scale.set(1,.82,.8);
+ // sparkles
+ const N=70,pos=new Float32Array(N*3);
+ for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*5;pos[i*3+1]=Math.random()*3.4;pos[i*3+2]=(Math.random()-.5)*3}
+ const pg=new THREE.BufferGeometry();pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+ const sparkles=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffcf3f,size:.05,transparent:true,opacity:.85,depthWrite:false}));
+ scene.add(sparkles);
+ // glow disc
+ const disc=new THREE.Mesh(new THREE.CircleGeometry(2.3,48),new THREE.MeshBasicMaterial({color:0xff9a3c,transparent:true,opacity:.16,depthWrite:false}));
+ disc.rotation.x=-Math.PI/2;disc.position.y=-.02;scene.add(disc);
+ group.position.y=-.55;
+ function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w<420?8.6:7.4;camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(wrap);resize();
+ let rotY=.4,vel=0,dragging=false,lastX=0,spinFrom=null,spinStart=0,visible=true,raf=null;
+ wrap.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;wrap.setPointerCapture(e.pointerId)});
+ wrap.addEventListener("pointermove",e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;rotY+=dx*.012;vel=dx*.012;if(reduced)render()});
+ const endDrag=()=>{dragging=false};wrap.addEventListener("pointerup",endDrag);wrap.addEventListener("pointercancel",endDrag);
+ document.addEventListener("lk-variant",e=>{accent.color.set(e.detail.accent);key.color.set(e.detail.accent);
+  if(reduced){render();return}spinFrom=rotY;spinStart=performance.now();start()});
+ function render(){group.rotation.y=rotY;renderer.render(scene,camera);if(!stage.classList.contains("webgl-on"))stage.classList.add("webgl-on")}
+ function loop(now){
+  raf=null;if(!visible||document.hidden)return;
+  if(spinFrom!==null){const k=Math.min(1,(now-spinStart)/920),ease=1-Math.pow(1-k,3);rotY=spinFrom+Math.PI*2*ease;if(k>=1)spinFrom=null}
+  else if(!dragging){rotY+=.006+vel;vel*=.94}
+  group.position.y=-.55+Math.sin(now*.0016)*.07;
+  sparkles.rotation.y=now*.00008;sparkles.position.y=Math.sin(now*.0009)*.12;
+  render();raf=requestAnimationFrame(loop);
+ }
+ function start(){if(!raf&&visible&&!document.hidden&&!reduced)raf=requestAnimationFrame(loop)}
+ new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)start()}).observe(wrap);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)start()});
+ if(reduced){render()}else{start()}
+}catch(err){/* fallback photo stays visible */}
 </script>
 </body>
 </html>
