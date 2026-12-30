@@ -564,16 +564,16 @@ function discount(p){return Math.round((1-p.price/p.mrp)*100)}
 const IMG_MAP={"Ponni Boiled Rice":"rice","Toor Dal":"dal","Sunflower Oil":"oil","Whole Wheat Atta":"atta","Sugar":"atta","Filter Coffee Powder":"coffee","Assam Tea Leaves":"tea","Fresh Milk":"dairy","Curd Cup":"dairy","Paneer":"dairy","Banana Robusta":"banana","Tomato Desi":"tomato","Onion":"vegetables","Potato":"vegetables","Masala Mixture":"mixture","Banana Chips":"banana-chips","Groundnut Chikki":"mixture","Dishwash Gel":"household","Detergent Powder":"household","Herbal Shampoo":"personal-care","Sandal Soap":"personal-care","Turmeric Powder":"turmeric","Breakfast Combo":"grocery-basket","Kitchen Starter":"rice","Tea-Time Pack":"tea"};
 const CAT_IMG={"Grocery":"grocery-basket","Beverages":"tea","Dairy":"dairy","Fruits & Veg":"vegetables","Snacks":"mixture","Household":"household","Personal Care":"personal-care"};
 function imgFor(p){return "img/"+(IMG_MAP[p.name]||CAT_IMG[p.category]||"grocery-basket")+".webp"}
-function visualHTML(p,eager){return `<div class="pvisual"><span class="fallback-emoji">${p.emoji}</span><img src="${imgFor(p)}" alt="${p.name}" loading="${eager?"eager":"lazy"}" decoding="async" onerror="this.remove()"><span class="price-badge">${money(p.price)}</span><span class="rating-badge">★ ${p.rating}</span></div>`}
-function thumbHTML(p){return `<img class="thumb" src="${imgFor(p)}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=\'e\'>${p.emoji}</div>'">`}
+function visualHTML(p,eager){return `<div class="pvisual"><span class="fallback-emoji">${escHtml(p.emoji)}</span><img src="${imgFor(p)}" alt="${escHtml(p.name)}" loading="${eager?"eager":"lazy"}" decoding="async" onerror="this.remove()"><span class="price-badge">${money(p.price)}</span><span class="rating-badge">★ ${p.rating}</span></div>`}
+function thumbHTML(p){return `<img class="thumb" src="${imgFor(p)}" alt="${escHtml(p.name)}" loading="lazy" decoding="async" onerror="this.remove()">`}
 
 function renderCategories(){
  const cats=["All",...new Set(PRODUCTS.map(p=>p.category))];
- $("#categorySelect").innerHTML=cats.map(c=>`<option ${c===category?"selected":""}>${c}</option>`).join("");
- $("#chips").innerHTML=cats.map(c=>`<button class="chip ${c===category?"active":""}" data-cat="${c}">${c}</button>`).join("");
+ $("#categorySelect").innerHTML=cats.map(c=>`<option ${c===category?"selected":""}>${escHtml(c)}</option>`).join("");
+ $("#chips").innerHTML=cats.map(c=>`<button class="chip ${c===category?"active":""}" data-cat="${escHtml(c)}">${escHtml(c)}</button>`).join("");
  $$(".chip").forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderCategories();renderProducts()});
  const rail=$("#catRail");
- if(rail){rail.innerHTML=cats.map(c=>`<button type="button" class="cat-bubble ${c===category?"active":""}" data-rail="${c}"><span class="bubble-img"><img src="img/${c==="All"?"grocery-basket":(CAT_IMG[c]||"grocery-basket")}.webp" alt="" loading="lazy" decoding="async"></span><span>${c}</span></button>`).join("");
+ if(rail){rail.innerHTML=cats.map(c=>`<button type="button" class="cat-bubble ${c===category?"active":""}" data-rail="${escHtml(c)}"><span class="bubble-img"><img src="img/${c==="All"?"grocery-basket":(CAT_IMG[c]||"grocery-basket")}.webp" alt="" loading="lazy" decoding="async"></span><span>${escHtml(c)}</span></button>`).join("");
  $$("[data-rail]").forEach(b=>b.onclick=()=>{category=b.dataset.rail;renderCategories();renderProducts();document.querySelector("#shop").scrollIntoView({behavior:"smooth"})});}
 }
 function filtered(){
@@ -583,12 +583,12 @@ function filtered(){
  return list.sort(sorts[sort]);
 }
 function cardHTML(p,idx){return `
- <article class="card reveal visible" data-card data-detail="${p.id}" tabindex="0" aria-label="View ${p.name}">
+ <article class="card reveal visible" data-card data-detail="${p.id}" tabindex="0" aria-label="View ${escHtml(p.name)}">
   <span class="discount">${discount(p)}% OFF</span>
-  <button class="wish ${wishlist.has(p.id)?"on":""}" data-wish="${p.id}" aria-label="Wishlist ${p.name}">${wishlist.has(p.id)?"♥":"♡"}</button>
+  <button class="wish ${wishlist.has(p.id)?"on":""}" data-wish="${p.id}" aria-label="Wishlist ${escHtml(p.name)}">${wishlist.has(p.id)?"♥":"♡"}</button>
   ${visualHTML(p,idx<4)}
-  <h3>${p.name}</h3><div class="meta">${p.category} · ${p.unit} · <span class="rating">★ ${p.rating}</span></div>
-  <p class="desc">${p.desc}</p>
+  <h3>${escHtml(p.name)}</h3><div class="meta">${escHtml(p.category)} · ${escHtml(p.unit)} · <span class="rating">★ ${p.rating}</span></div>
+  <p class="desc">${escHtml(p.desc)}</p>
   <div class="buyrow"><div><span class="price">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span></div>
   <button class="add" data-add="${p.id}">Add +</button></div>
  </article>`}
@@ -601,7 +601,7 @@ function renderProducts(){
  grid.className=shelfMode?"shelves":"grid";
  if(shelfMode){
   const cats=[...new Set(list.map(p=>p.category))];
-  grid.innerHTML=cats.map(c=>`<div class="shelf"><div class="shelf-head"><h3>${c}</h3><button type="button" class="shelf-more" data-shelf="${c}">See all →</button></div><div class="shelf-row">${list.filter(p=>p.category===c).map((p,i)=>cardHTML(p,i)).join("")}</div></div>`).join("");
+  grid.innerHTML=cats.map(c=>`<div class="shelf"><div class="shelf-head"><h3>${escHtml(c)}</h3><button type="button" class="shelf-more" data-shelf="${escHtml(c)}">See all →</button></div><div class="shelf-row">${list.filter(p=>p.category===c).map((p,i)=>cardHTML(p,i)).join("")}</div></div>`).join("");
   $$("[data-shelf]").forEach(b=>b.onclick=()=>{category=b.dataset.shelf;renderCategories();renderProducts()});
  }else{
   grid.innerHTML=list.map((p,idx)=>cardHTML(p,idx)).join("");
@@ -612,13 +612,13 @@ function renderProducts(){
  attachTilt();
 }
 function openDetail(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
- $("#detailBody").innerHTML=`<img class="detail-img" src="${imgFor(p)}" alt="${p.name}" onerror="this.remove()"><h2 style="font-size:34px;margin:16px 0 6px">${p.name}</h2><div class="meta">${p.category} · ${p.unit} · <span class="rating">★ ${p.rating}</span></div><p class="desc" style="font-size:16px">${p.desc}</p><div class="buyrow"><div><span class="price">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span> <span class="discount" style="position:static">${discount(p)}% OFF</span></div><button class="add" id="detailAdd">Add to cart +</button></div>`;
+ $("#detailBody").innerHTML=`<img class="detail-img" src="${imgFor(p)}" alt="${escHtml(p.name)}" onerror="this.remove()"><h2 style="font-size:34px;margin:16px 0 6px">${escHtml(p.name)}</h2><div class="meta">${escHtml(p.category)} · ${escHtml(p.unit)} · <span class="rating">★ ${p.rating}</span></div><p class="desc" style="font-size:16px">${escHtml(p.desc)}</p><div class="buyrow"><div><span class="price">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span> <span class="discount" style="position:static">${discount(p)}% OFF</span></div><button class="add" id="detailAdd">Add to cart +</button></div>`;
  openModal("#detailWrap");$("#detailAdd").onclick=()=>{addToCart(id);closeModal("#detailWrap");openCart()};}
 function renderCombos(){
  $("#comboGrid").innerHTML=COMBOS.map((c,i)=>{
   const items=c.ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(Boolean);
   const total=items.reduce((s,p)=>s+p.price,0),mrp=items.reduce((s,p)=>s+p.mrp,0);
-  return `<div class="combo reveal" data-card>${visualHTML({name:c.name,category:"Grocery",emoji:c.emoji,price:total,rating:"4.6"})}<h3>${c.name}</h3><p class="sub">${c.note}</p><p class="combo-items">${items.map(p=>"✓ "+p.name).join("<br>")}</p><div class="buyrow"><div><span class="price">${money(total)}</span><span class="mrp">${money(mrp)}</span></div><button class="add" data-combo="${i}">Add combo</button></div></div>`;
+  return `<div class="combo reveal" data-card>${visualHTML({name:c.name,category:"Grocery",emoji:c.emoji,price:total,rating:"4.6"})}<h3>${c.name}</h3><p class="sub">${c.note}</p><p class="combo-items">${items.map(p=>"✓ "+escHtml(p.name)).join("<br>")}</p><div class="buyrow"><div><span class="price">${money(total)}</span><span class="mrp">${money(mrp)}</span></div><button class="add" data-combo="${i}">Add combo</button></div></div>`;
  }).join("");
  $$("[data-combo]").forEach(b=>b.onclick=()=>{COMBOS[+b.dataset.combo].ids.forEach(id=>cart.set(id,(cart.get(id)||0)+1));save();renderCart();toast("Combo added to cart 🎉");openCart()});
  attachTilt();
@@ -643,7 +643,7 @@ function renderCart(){
  $("#freeBar").style.width=Math.min(100,(t.subtotal/499)*100)+"%";
  $("#freeMsg").textContent=t.subtotal>=499?"🎉 You unlocked FREE delivery!":"Add "+money(499-t.subtotal)+" more for free delivery";
  $("#cartItems").innerHTML=t.count?[...cart].filter(([id])=>PRODUCTS.some(x=>x.id===id)).map(([id,qty])=>{const p=PRODUCTS.find(x=>x.id===id);return `
-  <div class="cartitem">${thumbHTML(p)}<div><b>${p.name}</b><div class="meta">${money(p.price)} · ${p.unit}</div>
+  <div class="cartitem">${thumbHTML(p)}<div><b>${escHtml(p.name)}</b><div class="meta">${money(p.price)} · ${escHtml(p.unit)}</div>
   <div class="qty"><button data-dec="${id}">−</button><b>${qty}</b><button data-inc="${id}">+</button></div></div>
   <b>${money(p.price*qty)}</b></div>`}).join(""):`<div class="empty">🛒<br>Your cart is empty.<br>Add something fresh!</div>`;
  $$("[data-inc]").forEach(b=>b.onclick=()=>setQty(+b.dataset.inc,(cart.get(+b.dataset.inc)||0)+1));
@@ -791,7 +791,7 @@ try{
 }catch{/* keep demo catalogue */}
 function sanitizeProduct(p){
  if(!p||typeof p!=="object")return null;
- const clean=v=>String(v??"").replace(/[<>]/g,"").trim();
+ const clean=v=>String(v??"").replace(/[<>"'`]/g,"").trim().slice(0,200);
  const price=Math.max(1,Math.round(+p.price||0)),mrp=Math.max(price,Math.round(+p.mrp||price));
  return{id:+p.id||Date.now(),name:clean(p.name),category:clean(p.category)||"Grocery",desc:clean(p.desc),price,mrp,unit:clean(p.unit)||"1 pc",emoji:clean(p.emoji)||"🛒",rating:Math.min(5,Math.max(1,+p.rating||4.5))};
 }
@@ -900,13 +900,15 @@ $("#backToStore").onclick=showStorefront;
 $("#adminLogout").onclick=()=>{sessionStorage.removeItem("localkart-admin");updateAdminButton();showStorefront();toast("Admin logged out")};
 $("#closeAdminLogin").onclick=()=>closeModal("#adminLoginWrap");
 $("#adminLoginWrap").addEventListener("click",e=>{if(e.target.id==="adminLoginWrap")closeModal("#adminLoginWrap")});
+let admFails=0,admLockUntil=0;
 $("#adminLoginForm").addEventListener("submit",e=>{
  e.preventDefault();
+ if(Date.now()<admLockUntil){$("#adminLoginMsg").textContent="Too many attempts. Wait a minute and try again.";return}
  const email=$("#adminEmail").value.trim().toLowerCase(),password=$("#adminPassword").value;
  if(email==="admin@localkart.test"&&password==="admin123"){
-  sessionStorage.setItem("localkart-admin","1");$("#adminLoginMsg").textContent="";
+  admFails=0;sessionStorage.setItem("localkart-admin","1");$("#adminLoginMsg").textContent="";
   closeModal("#adminLoginWrap");updateAdminButton();showAdmin();toast("Welcome back, Admin 👋");
- }else{$("#adminLoginMsg").textContent="Wrong email or password. Use the demo login shown above."}
+ }else{admFails++;if(admFails>=5){admLockUntil=Date.now()+60000;admFails=0}$("#adminLoginMsg").textContent="Wrong email or password. Use the demo login shown above."}
 });
 document.querySelector(".logo").addEventListener("click",e=>{if(!$("#adminView").hidden){e.preventDefault();showStorefront()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal("#adminLoginWrap")});
