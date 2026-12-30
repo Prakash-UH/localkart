@@ -333,6 +333,7 @@ body.dark .announce{background:#08170e}
 }
 @media(prefers-reduced-motion:reduce){.veg-sticker{animation:none}}
 </style>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 </head>
 <body>
 <div class="announce">🥬 Fresh every morning · Free delivery above ₹499 · WELCOME10 = 10% off</div>
@@ -349,12 +350,12 @@ body.dark .announce{background:#08170e}
   <div class="stats"><div class="stat-chip">🥦 <b>22+</b><span>products</span></div><div class="stat-chip">⭐ <b>4.5</b><span>avg rating</span></div><div class="stat-chip">🛵 <b>₹499+</b><span>free delivery</span></div><div class="stat-chip">⏱️ <b>30 min</b><span>doorstep</span></div></div>
  </div>
  <div class="stage" id="stage">
-  <img class="veg-sticker vs1" src="img/tomato.webp" alt="" aria-hidden="true">
-  <img class="veg-sticker vs2" src="img/banana.webp" alt="" aria-hidden="true">
-  <img class="veg-sticker vs3" src="img/coffee.webp" alt="" aria-hidden="true">
+  <img class="veg-sticker vs1" src="img/tomato.webp" alt="" aria-hidden="true" decoding="async">
+  <img class="veg-sticker vs2" src="img/banana.webp" alt="" aria-hidden="true" decoding="async">
+  <img class="veg-sticker vs3" src="img/coffee.webp" alt="" aria-hidden="true" decoding="async">
   <div class="basket-card">
    <div id="basket3d" aria-label="3D grocery basket, drag to rotate">
-    <img class="basket-fallback" src="img/grocery-basket.webp" alt="Fresh groceries basket">
+    <img class="basket-fallback" src="img/grocery-basket.webp" alt="Fresh groceries basket" loading="lazy" decoding="async">
     <span class="drag-hint">DRAG TO ROTATE · 3D</span>
    </div>
    <div class="featured">
@@ -612,7 +613,7 @@ function renderProducts(){
  attachTilt();
 }
 function openDetail(id){const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
- $("#detailBody").innerHTML=`<img class="detail-img" src="${imgFor(p)}" alt="${escHtml(p.name)}" onerror="this.remove()"><h2 style="font-size:34px;margin:16px 0 6px">${escHtml(p.name)}</h2><div class="meta">${escHtml(p.category)} · ${escHtml(p.unit)} · <span class="rating">★ ${p.rating}</span></div><p class="desc" style="font-size:16px">${escHtml(p.desc)}</p><div class="buyrow"><div><span class="price">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span> <span class="discount" style="position:static">${discount(p)}% OFF</span></div><button class="add" id="detailAdd">Add to cart +</button></div>`;
+ $("#detailBody").innerHTML=`<img class="detail-img" src="${imgFor(p)}" alt="${escHtml(p.name)}" loading="lazy" decoding="async" onerror="this.remove()"><h2 style="font-size:34px;margin:16px 0 6px">${escHtml(p.name)}</h2><div class="meta">${escHtml(p.category)} · ${escHtml(p.unit)} · <span class="rating">★ ${p.rating}</span></div><p class="desc" style="font-size:16px">${escHtml(p.desc)}</p><div class="buyrow"><div><span class="price">${money(p.price)}</span><span class="mrp">${money(p.mrp)}</span> <span class="discount" style="position:static">${discount(p)}% OFF</span></div><button class="add" id="detailAdd">Add to cart +</button></div>`;
  openModal("#detailWrap");$("#detailAdd").onclick=()=>{addToCart(id);closeModal("#detailWrap");openCart()};}
 function renderCombos(){
  $("#comboGrid").innerHTML=COMBOS.map((c,i)=>{
